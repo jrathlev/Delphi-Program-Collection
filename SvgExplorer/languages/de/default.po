@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SVG Explorer\n"
-"POT-Creation-Date: 2026-07-27 16:01+0200\n"
-"PO-Revision-Date: 2026-07-27 16:08+0200\n"
+"POT-Creation-Date: 2026-11-20 22:33+0100\n"
+"PO-Revision-Date: 2026-11-20 22:34+0100\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: J. Rathlev  <kontakt@rathlev-home.de>\n"
 "Language: de\n"
@@ -22,8 +22,8 @@ msgstr ""
 #. fmExplorerSVG.paPreview.pcTools.tsExport.Label2.Caption
 #. fmExplorerSVG.paPreview.pcTools.tsIcon.Label3.Caption
 #. fmExplorerSVG.paPreview.pcTools.tsOptimize.Label1.Caption
-#: FExplorerSVG.dfm:68 FExplorerSVG.dfm:739 FExplorerSVG.dfm:799
-#: FExplorerSVG.dfm:981
+#: FExplorerSVG.dfm:68 FExplorerSVG.dfm:739 FExplorerSVG.dfm:816
+#: FExplorerSVG.dfm:998
 msgid "Directory"
 msgstr "Verzeichnis"
 
@@ -80,7 +80,7 @@ msgstr "SVG-Bild mit zugeordneter Anwendung öffnen"
 
 #. fmExplorerSVG.paPreview.paCenter.btnOpen.Caption
 #. fmExplorerSVG.pmImages.pmiOpen.Caption
-#: FExplorerSVG.dfm:537 FExplorerSVG.dfm:1125
+#: FExplorerSVG.dfm:537 FExplorerSVG.dfm:1142
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -94,200 +94,205 @@ msgstr "Bild in die Zwischenablage kopieren"
 msgid "Export PNG"
 msgstr "PNG exportieren"
 
+#. fmExplorerSVG.paPreview.pcTools.tsExport.Label4.Caption
+#: FExplorerSVG.dfm:746
+msgid "Name suffix"
+msgstr "Namens-Suffix"
+
 #. fmExplorerSVG.paPreview.pcTools.tsExport.cbAspectRatio.Caption
-#: FExplorerSVG.dfm:755
+#: FExplorerSVG.dfm:762
 msgid "Keep aspect ratio"
 msgstr "Seitenverhältnis beibehalten"
 
 #. fmExplorerSVG.paPreview.pcTools.tsExport.rbOrgSize.Caption
-#: FExplorerSVG.dfm:772
+#: FExplorerSVG.dfm:779
 msgid "Original size"
 msgstr "Originalgröße"
 
 #. fmExplorerSVG.paPreview.pcTools.tsExport.rbUserSize.Caption
-#: FExplorerSVG.dfm:783
+#: FExplorerSVG.dfm:790
 msgid "User selected size"
 msgstr "Benutzerdefinierte Größe"
 
 #. fmExplorerSVG.paPreview.pcTools.tsIcon.Caption
-#: FExplorerSVG.dfm:789
+#: FExplorerSVG.dfm:806
 msgid "Create icon"
 msgstr "Icon erstellen"
 
 #. fmExplorerSVG.paPreview.pcTools.tsIcon.gbSizes.Caption
-#: FExplorerSVG.dfm:895
+#: FExplorerSVG.dfm:912
 msgid "Icon sizes"
 msgstr "Icon-Größen"
 
 #. fmExplorerSVG.paPreview.pcTools.tsIcon.btnCreateIcon.Caption
-#: FExplorerSVG.dfm:967
+#: FExplorerSVG.dfm:984
 msgid "Create"
 msgstr "Erstellen"
 
 #. fmExplorerSVG.paPreview.pcTools.tsOptimize.Caption
 #. fmExplorerSVG.ActionList.OptimizeAction.Caption
-#: FExplorerSVG.dfm:972 FExplorerSVG.dfm:1193
+#: FExplorerSVG.dfm:989 FExplorerSVG.dfm:1218
 msgid "Optimize"
 msgstr "Optimieren"
 
 #. fmExplorerSVG.paPreview.pcTools.tsOptimize.btnOptProg.Caption
-#: FExplorerSVG.dfm:1096
+#: FExplorerSVG.dfm:1113
 msgid "Program"
 msgstr "Programm"
 
 #. fmExplorerSVG.paPreview.pcTools.tsOptimize.edOptions.EditLabel.Caption
-#: FExplorerSVG.dfm:1107
+#: FExplorerSVG.dfm:1124
 msgid "Options"
 msgstr "Optionen"
 
 #. fmExplorerSVG.pmImages.pmiCopyName.Caption
-#: FExplorerSVG.dfm:1128
+#: FExplorerSVG.dfm:1145
 msgid "Copy name"
 msgstr "Name kopieren"
 
 #. fmExplorerSVG.pmImages.pmiCopyPath.Caption
-#: FExplorerSVG.dfm:1133
+#: FExplorerSVG.dfm:1150
 msgid "Copy path "
 msgstr "Pfad kopieren "
 
 #. fmExplorerSVG.pmImages.pmiCopyImages.Caption
-#: FExplorerSVG.dfm:1147
+#: FExplorerSVG.dfm:1164
 msgid "Copy images"
 msgstr "Bilder kopieren"
 
 #. fmExplorerSVG.pmImages.pmiPasteImages.Caption
-#: FExplorerSVG.dfm:1152
+#: FExplorerSVG.dfm:1169
 msgid "Paste images"
 msgstr "Bilder einfügen"
 
+#. fmExplorerSVG.pmImages.pmiSelectAll.Caption
+#: FExplorerSVG.dfm:1177
+msgid "Select all "
+msgstr "Alle auswählen"
+
 #. fmExplorerSVG.ActionList.DeleteAction.Caption
-#: FExplorerSVG.dfm:1161
+#: FExplorerSVG.dfm:1186
 msgid "Delete..."
 msgstr "Löschen..."
 
 #. fmExplorerSVG.ActionList.RenameAction.Caption
-#: FExplorerSVG.dfm:1167
+#: FExplorerSVG.dfm:1192
 msgid "Rename..."
 msgstr "Umbenennen..."
 
 #. fmExplorerSVG.ActionList.RefreshAction.Caption
-#: FExplorerSVG.dfm:1173
+#: FExplorerSVG.dfm:1198
 msgid "Refresh"
 msgstr "Aktualisieren"
 
 #. fmExplorerSVG.ActionList.OpenAction.Caption
-#: FExplorerSVG.dfm:1178
+#: FExplorerSVG.dfm:1203
 msgid "Open"
 msgstr "Öffnen"
 
 #. fmExplorerSVG.ActionList.ExportAction.Caption
-#: FExplorerSVG.dfm:1183
+#: FExplorerSVG.dfm:1208
 msgid "Export"
 msgstr "Export"
 
 #. fmExplorerSVG.ActionList.ExitAction.Caption
-#: FExplorerSVG.dfm:1188
+#: FExplorerSVG.dfm:1213
 msgid "Exit"
 msgstr "Beenden"
 
 #. fmExplorerSVG.ActionList.IconAction.Caption
-#: FExplorerSVG.dfm:1198
+#: FExplorerSVG.dfm:1223
 msgid "Icon"
 msgstr "Icon"
 
 #. fmExplorerSVG.pmDirs.itmCreate.Caption
-#: FExplorerSVG.dfm:1213
+#: FExplorerSVG.dfm:1231
 msgid "Create folder"
 msgstr "Verzeichnis erstellen"
 
 #. fmExplorerSVG.pmDirs.itmUpdate.Caption
-#: FExplorerSVG.dfm:1220
+#: FExplorerSVG.dfm:1238
 msgid "Update tree view"
 msgstr "Baumansicht aktualisieren"
 
 #. fmExplorerSVG.pmDirs.pmiCancel.Caption
 #. frmImageSize.CancelBtn.Caption
-#: FExplorerSVG.dfm:1224 ImgSizeDlg.dfm:90
+#: FExplorerSVG.dfm:1242 ImgSizeDlg.dfm:91
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#. fmExplorerSVG.FileOpenDialog.FileNameLabel
-#: FExplorerSVG.dfm:1229
-msgid "SVG Cleaner program"
-msgstr "SVG Cleaner Programm"
-
-#. fmExplorerSVG.FileOpenDialog.DisplayName
-#: FExplorerSVG.dfm:1232
-msgid "exe files"
-msgstr "Exe-Dateien"
-
 #. fmExplorerSVG.pmMain.pmiLanguage.Caption
-#: FExplorerSVG.dfm:1243
+#: FExplorerSVG.dfm:1249
 msgid "Language"
 msgstr "Sprache"
 
 #. fmExplorerSVG.pmMain.pmiInfo.Caption
-#: FExplorerSVG.dfm:1249
+#: FExplorerSVG.dfm:1255
 msgid "About the program"
 msgstr "Über das Programm"
 
+#. fmExplorerSVG.FileOpenDialog.Title
+#: FExplorerSVG.dfm:1261
+msgid "SVG Cleaner program"
+msgstr "SVG Cleaner Programm"
+
 #. Programmer's name for it: rsConfDelFile
-#: FExplorerSVG.pas:62
+#: FExplorerSVG.pas:68
 msgid "Do you really want to delete %u selected files?"
 msgstr "Möchten Sie wirklich %u ausgewählte Dateien löschen?"
 
 #. Programmer's name for it: rsLoadTime
-#: FExplorerSVG.pas:63
+#: FExplorerSVG.pas:69
 msgid "Load %u images in %u ms"
 msgstr "%u Bilder in %u ms geladen"
 
 #. Programmer's name for it: rsDirErr
-#: FExplorerSVG.pas:64
+#: FExplorerSVG.pas:70
 msgid "Error creating directory \"%s\"!"
 msgstr "Fehler beim Erstellen des Verzeichnisses \"%s\"!"
 
 #. Programmer's name for it: rsOptDir
-#: FExplorerSVG.pas:65
+#: FExplorerSVG.pas:71
 msgid "Directory for optimized images"
 msgstr "Verzeichnis für optimierte Bilder"
 
 #. Programmer's name for it: rsPngDir
-#: FExplorerSVG.pas:66
+#: FExplorerSVG.pas:72
 msgid "Directory for PNG images"
 msgstr "Verzeichnis für PNG-Bilder"
 
 #. Programmer's name for it: rsIconDir
-#: FExplorerSVG.pas:67
+#: FExplorerSVG.pas:73
 msgid "Directory for icons"
 msgstr "Verzeichnis für Icons"
 
 #. Programmer's name for it: rsModified
-#: FExplorerSVG.pas:68
+#: FExplorerSVG.pas:74
 msgid "Modified: "
 msgstr "Geändert: "
 
 #. Programmer's name for it: rsSize
-#: FExplorerSVG.pas:69
+#: FExplorerSVG.pas:75
 msgid "Size: "
 msgstr "Größe: "
 
 #. Programmer's name for it: rsLayout
-#: FExplorerSVG.pas:70
+#: FExplorerSVG.pas:76
 msgid "Layout: "
 msgstr "Layout: "
 
 #. Programmer's name for it: rsListPreview
-#: FExplorerSVG.pas:71
+#: FExplorerSVG.pas:77
 msgid "SVG Image List preview: %u images"
 msgstr "SVG Image List Vorschau: %u Bilder"
 
 #. Programmer's name for it: rsSubDir
-#: FExplorerSVG.pas:72
+#: FExplorerSVG.pas:78
 msgid "New subdirectory:"
 msgstr "Neues Unterverzeichnis"
 
 #. Programmer's name for it: rsCreateErr
-#: FExplorerSVG.pas:73
+#: FExplorerSVG.pas:79
 msgid ""
 "Could not create directory:\n"
 "%s!"
@@ -296,160 +301,140 @@ msgstr ""
 "%s!"
 
 #. Programmer's name for it: rsRename
-#: FExplorerSVG.pas:74
+#: FExplorerSVG.pas:80
 msgid "Rename image"
 msgstr "Bild umbenennen"
 
 #. Programmer's name for it: rsNewFile
-#: FExplorerSVG.pas:75
+#: FExplorerSVG.pas:81
 msgid "New filename:"
 msgstr "Neuer Dateiname:"
 
 #. Programmer's name for it: rsRenameErr
-#: FExplorerSVG.pas:76
+#: FExplorerSVG.pas:82
 msgid "Cannot rename: file \"%s\" already exists!"
 msgstr ""
 "Umbenennen fehlgeschlagen: Die Datei \"%s\" wurde nicht gefunden!"
 
 #. Programmer's name for it: rsImgSize
 #. frmImageSize.Caption
-#: FExplorerSVG.pas:77 ImgSizeDlg.dfm:5
+#: FExplorerSVG.pas:83 ImgSizeDlg.dfm:5
 msgid "Image size"
 msgstr "Bildgröße"
 
-#. Programmer's name for it: rsWdtHgt
-#: FExplorerSVG.pas:78
-msgid "Width/Height"
-msgstr "Höhe/Breite"
-
 #. Programmer's name for it: rsConverted
-#: FExplorerSVG.pas:79
+#: FExplorerSVG.pas:84
 msgid "%u SVG image(s) converted to PNG"
 msgstr "%u SVG-Bild(er) in PNG konvertiert"
 
 #. Programmer's name for it: rsIconCreated
-#: FExplorerSVG.pas:80
+#: FExplorerSVG.pas:85
 msgid "%u icon(s) were created from SVG image(s)"
 msgstr "%u Icon(s) aus SVG-Bilder(n) erstellt"
 
 #. Programmer's name for it: rsIconError
-#: FExplorerSVG.pas:81
+#: FExplorerSVG.pas:86
 msgid "Error creating icon from %s"
 msgstr "Fehler beim Erstellen eines Icons aus %s"
 
 #. Programmer's name for it: rsExecErr
-#: FExplorerSVG.pas:82
+#: FExplorerSVG.pas:87
 msgid "Exit code %u reported!"
 msgstr "Exitcode %u gemeldet!"
 
 #. Programmer's name for it: rsError
-#: FExplorerSVG.pas:83
+#: FExplorerSVG.pas:88
 msgid "Error"
 msgstr "Fehler"
 
 #. Programmer's name for it: rsOptimized
-#: FExplorerSVG.pas:84
+#: FExplorerSVG.pas:89
 msgid "%u SVG images optimized!"
 msgstr "%u SVG-Bilder optimiert!"
 
 #. Programmer's name for it: rsSvgPaste
-#: FExplorerSVG.pas:85
+#: FExplorerSVG.pas:90
 msgid "%u SVG image(s) copied!"
 msgstr "%u SVG-Bild(er) kopiert!"
 
 #. Programmer's name for it: rsNotFound
-#: FExplorerSVG.pas:86
+#: FExplorerSVG.pas:91
 msgid "No SVG image in the clipboard!"
 msgstr "Kein SVG-Bild in der Zwischenablage!"
 
 #. Programmer's name for it: rsSamePath
-#: FExplorerSVG.pas:87
+#: FExplorerSVG.pas:92
 msgid "An image cannot be copied to the same path!"
 msgstr "Ein Bild kann nicht in denselben Pfad kopiert werden!"
 
 #. Programmer's name for it: rsFileExists
-#: FExplorerSVG.pas:88
+#: FExplorerSVG.pas:93
 msgid "The image file \"%s\" already exists!"
 msgstr "Die Bilddatei \"%s\" existiert bereits!"
 
 #. Programmer's name for it: rsOverwrite
-#: FExplorerSVG.pas:89
+#: FExplorerSVG.pas:94
 msgid "Overwrite image"
 msgstr "Bild überschreiben"
 
 #. Programmer's name for it: rsAddCtx
-#: FExplorerSVG.pas:90
+#: FExplorerSVG.pas:95
 msgid "Add Svg Explorer to folder context menu"
-msgstr "Svg_Explorer zum Ordner-Kontextmenü hinzufügen"
+msgstr "Svg-Explorer zum Ordner-Kontextmenü hinzufügen"
 
 #. Programmer's name for it: rsRemCtx
-#: FExplorerSVG.pas:91
+#: FExplorerSVG.pas:96
 msgid "Remove Svg Explorer from folder context menu"
 msgstr "Svg-Explorer aus dem Ordner-Kontextmenü entfernen"
 
 #. Programmer's name for it: rsOpenDirWith
-#: FExplorerSVG.pas:92
+#: FExplorerSVG.pas:97
 msgid "Open this folder with Svg Explorer"
 msgstr "Diesen Ordner mit Svg-Explorer öffnen"
 
 #. Programmer's name for it: rsPrgNote
-#: FExplorerSVG.pas:93
+#: FExplorerSVG.pas:98
 msgid "Based on SVG Icon Explorer (%s)"
 msgstr "Basierend auf SVG Icon Explorer (%s)"
 
+#: FExplorerSVG.pas:579
+msgid "exe files"
+msgstr "Exe-Dateien"
+
 #. frmImageSize.OKBtn.Caption
-#: ImgSizeDlg.dfm:25
+#: ImgSizeDlg.dfm:26
 msgid "OK"
 msgstr "OK"
 
 #. frmImageSize.paCenter.pcRatio.tsFixed.rgSelect.Caption
-#: ImgSizeDlg.dfm:327
+#: ImgSizeDlg.dfm:448
 msgid "Fixed value for"
 msgstr "Fester Wert für"
 
 #. frmImageSize.paCenter.pcRatio.tsFixed.rgSelect.Items.Strings
 #. Programmer's name for it: rsWidth
-#: ImgSizeDlg.dfm:330 ImgSizeDlg.pas:28
+#: ImgSizeDlg.dfm:451 ImgSizeDlg.pas:28
 msgid "Width"
 msgstr "Breite"
 
 #. frmImageSize.paCenter.pcRatio.tsFixed.rgSelect.Items.Strings
 #. Programmer's name for it: rsHeight
-#: ImgSizeDlg.dfm:331 ImgSizeDlg.pas:29
+#: ImgSizeDlg.dfm:452 ImgSizeDlg.pas:29
 msgid "Height"
 msgstr "Höhe"
 
 #. frmImageSize.bbReset.Hint
-#: ImgSizeDlg.dfm:363
+#: ImgSizeDlg.dfm:484
 msgid "Reset to original size"
 msgstr "Auf Originalgröße zurücksetzen"
 
+#. Programmer's name for it: rsSize
+#: ImgSizeDlg.pas:30
+msgid "Size"
+msgstr "Größe"
+
 #~ msgid "\"%s\" is not a valid SVG image!"
 #~ msgstr "\"%s\" ist kein gültiges SVG-Bild!"
-
-#~ msgid "%u images converted to PNG"
-#~ msgstr "Es wurden %u PNG-Bilder nach PNG konvertiert"
-
-#~ msgid "Do you really want to delete file \"%s\"?"
-#~ msgstr "Wollen Sie die Datei \"%s\" wirklich löschen?"
-
-#~ msgid "%u images converted to png!"
-#~ msgstr "%u Bilder in png konvertiert!"
-
-#~ msgid "%u images optimized!"
-#~ msgstr "%u Bilder optimiert!"
-
-#~ msgid "Copy image"
-#~ msgstr "Bild kopieren"
-
-#~ msgid "48 px"
-#~ msgstr "48 px"
-
-#~ msgid "64 px"
-#~ msgstr "64 px"
-
-#~ msgid "Create PNG"
-#~ msgstr "PNG erstellen"
 
 #~ msgid "16 px"
 #~ msgstr "16 px"
@@ -481,6 +466,9 @@ msgstr "Auf Originalgröße zurücksetzen"
 #~ msgid "Apply To Root Only"
 #~ msgstr "Nur auf Stammverzeichnis anwenden"
 
+#~ msgid "%u images converted to PNG"
+#~ msgstr "Es wurden %u PNG-Bilder nach PNG konvertiert"
+
 #~ msgid "SVG cleaner"
 #~ msgstr "SVG cleaner"
 
@@ -495,3 +483,27 @@ msgstr "Auf Originalgröße zurücksetzen"
 
 #~ msgid "Rename icon"
 #~ msgstr "Bild umbenennnen"
+
+#~ msgid "Do you really want to delete file \"%s\"?"
+#~ msgstr "Wollen Sie die Datei \"%s\" wirklich löschen?"
+
+#~ msgid "%u images converted to png!"
+#~ msgstr "%u Bilder in png konvertiert!"
+
+#~ msgid "%u images optimized!"
+#~ msgstr "%u Bilder optimiert!"
+
+#~ msgid "Copy image"
+#~ msgstr "Bild kopieren"
+
+#~ msgid "48 px"
+#~ msgstr "48 px"
+
+#~ msgid "64 px"
+#~ msgstr "64 px"
+
+#~ msgid "Create PNG"
+#~ msgstr "PNG erstellen"
+
+#~ msgid "Width/Height"
+#~ msgstr "Höhe/Breite"

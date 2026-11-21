@@ -163,7 +163,6 @@ type
     rbOrgSize: TRadioButton;
     rbUserSize: TRadioButton;
     cbAspectRatio: TCheckBox;
-    btnResetFilter: TButton;
     SVGIconImage: TPaintBox;
     pcTools: TPageControl;
     tsOptimize: TTabSheet;
@@ -202,6 +201,12 @@ type
     N3: TMenuItem;
     pmiInfo: TMenuItem;
     FileOpenDialog: TOpenDialog;
+    N4: TMenuItem;
+    pmiSelectAll: TMenuItem;
+    cbSuffix: TComboBox;
+    Label4: TLabel;
+    sbClearSuffix: TSpeedButton;
+    sbResetFilter: TSpeedButton;
     procedure ImageViewSelectItem(Sender: TObject; Item: TListItem;
       Selected: Boolean);
     procedure paPreviewResize(Sender: TObject);
@@ -232,7 +237,6 @@ type
     procedure itmUpdateClick(Sender: TObject);
     procedure pmiCopyNameClick(Sender: TObject);
     procedure rbUserSizeClick(Sender: TObject);
-    procedure btnResetFilterClick(Sender: TObject);
     procedure SVGIconImagePaint(Sender: TObject);
     procedure btnOptimizeDirClick(Sender: TObject);
     procedure btnOptProgClick(Sender: TObject);
@@ -252,10 +256,13 @@ type
     procedure bbCopyClick(Sender: TObject);
     procedure bbInfoClick(Sender: TObject);
     procedure SetLanguageClick(Sender : TObject; const Language : TLangCodeString);
+    procedure pmiSelectAllClick(Sender: TObject);
+    procedure sbClearSuffixClick(Sender: TObject);
+    procedure sbResetFilterClick(Sender: TObject);
   private
     fpaPreviewSize: Integer;
     AppPath,IniName,
-    Version,
+    Version,LastSfx,
     CmdImg,OptProg : string;
     StatCount,StatTime,
     SelectedIndex,
@@ -273,6 +280,8 @@ type
     procedure ShowSelectedItem(Index : integer = -1);
     procedure SelectDir (const ADir : string);
     procedure SelectOptimizer;
+// scale glyphs and images for High DPI
+    procedure AfterConstruction; override;
   protected
     procedure Loaded; override;
   public
@@ -289,24 +298,12 @@ uses
   WinApi.ActiveX, WinApi.KnownFolders, WinApi.ShellApi, WinApi.ShlObj,
   Vcl.Imaging.PngImage,
   GnuGetText, WinApiUtils, ListUtils, PathUtils, StringUtils, NumberUtils, MsgDialogs,
-  ImgSizeDlg, WinShell, WinExecute, ClipboardUtils, FileUtils, SelectDlg,
+  ImgSizeDlg, WinShell, WinExecute, ClipboardUtils, FileUtils, SelectDlg, WinUtils,
   GraphUtils, Image32SVGFactory, D2DSVGFactory,
 //  SkiaSVGFactory,
   SVGIconUtils, UITypes, ShellDirDlg;
 
 {$R *.dfm}
-
-function TopLeftPos (AControl : TControl) : TPoint;
-begin
-  with AControl do if assigned(Parent) then Result:=Parent.ClientToScreen(Point(Left,Top))
-  else Result:=Point(Left,Top);
-  end;
-
-function BottomRightPos (AControl : TControl) : TPoint;
-begin
-  with AControl do if assigned(Parent) then Result:=Parent.ClientToScreen(Point(Left+Width,Top+Height))
-  else Result:=Point(Left+Width,Top+Height);
-  end;
 
 const
   CfGSekt = 'Config';
@@ -315,6 +312,7 @@ const
   PngSekt = 'PngDirs';
   OptSekt = 'OptDirs';
   IconSekt = 'IconDirs';
+  SfxSekt = 'Suffixes';
 
   iniLeft = 'Left';
   iniTop  = 'Top';
@@ -326,6 +324,7 @@ const
   iniSource = 'SourceText';
   iniLast = 'LastDir';
   iniExp  = 'LastExpDir';
+  iniSfx  = 'Suffix';
   iniOpt  = 'LastOptDir';
   iniIcon = 'LastIconDir';
   iniOptPrg = 'OptimizeProg';
@@ -410,6 +409,7 @@ begin
     rgSize.ItemIndex:=ReadInteger(CfgSekt,iniSize,3);
     if LastDir.IsEmpty then LastDir:=ReadString(CfgSekt,iniLast,'');
     LastExp:=ReadString(CfgSekt,iniExp,'png');
+    LastSfx:=ReadString(CfgSekt,iniSfx,'');
     ExpWidth:=ReadInteger(ExpSekt,iniWdt,64);
     ExpHeight:=ReadInteger(ExpSekt,iniHgt,64);
     b:=ReadBool(ExpSekt,iniUser,false);
@@ -433,6 +433,7 @@ begin
     end;
   LoadHistory(IniFile,DirSekt,cbSelectedDir);
   LoadHistory(IniFile,PngSekt,cbPngDir);
+  LoadHistory(IniFile,SfxSekt,cbSuffix);
   LoadHistory(IniFile,OptSekt,cbOptimizeDir);
   LoadHistory(IniFile,IconSekt,cbIconDir);
   IniFile.Free;
@@ -467,6 +468,15 @@ begin
   with bbContext do if OldContext then Hint:=rsRemCtx else Hint:=rsAddCtx;
   end;
 
+procedure TfmExplorerSVG.AfterConstruction;
+begin
+  inherited;
+  ScaleButtonGlyphs(self,PixelsPerInchOnDesign,Monitor.PixelsPerInch);
+  with PerformanceStatusBar do begin
+    Height:=MulDiv(Height,Monitor.PixelsPerInch,PixelsPerInchOnCreate);
+    end;
+  end;
+
 procedure TfmExplorerSVG.SetLanguageClick(Sender : TObject; const Language : TLangCodeString);
 var
   sl : TLangCodeString;
@@ -481,6 +491,9 @@ begin
 
 procedure TfmExplorerSVG.FormShow(Sender: TObject);
 begin
+  frmImageSize.LoadFromIni(IniName);
+  if length(LastSfx)=0 then cbSuffix.Text:=''
+  else AddToHistory(cbSuffix,LastSfx);
   if not FileExists(OptProg) then SelectOptimizer;
   btnOptimize.Enabled:=FileExists(OptProg);
   pcTools.ActivePageIndex:=0;
@@ -507,6 +520,7 @@ begin
     WriteInteger(CfgSekt,iniSize,rgSize.ItemIndex);
     WriteString(CfgSekt,iniLast,cbSelectedDir.Text);
     WriteString(CfgSekt,iniExp,cbPngDir.Text);
+    WriteString(CfgSekt,iniSfx,cbSuffix.Text);
     WriteInteger(ExpSekt,iniWdt,ExpWidth);
     WriteInteger(ExpSekt,iniHgt,ExpHeight);
     WriteBool(ExpSekt,iniUser,rbUserSize.Checked);
@@ -525,6 +539,7 @@ begin
     end;
   SaveHistory(IniFile,DirSekt,cbSelectedDir);
   SaveHistory(IniFile,PngSekt,cbPngDir);
+  SaveHistory(IniFile,SfxSekt,cbSuffix);
   SaveHistory(IniFile,OptSekt,cbOptimizeDir);
   SaveHistory(IniFile,IconSekt,cbIconDir);
   with IniFile do begin
@@ -687,11 +702,11 @@ begin
 //    end;
   end;
 
-procedure TfmExplorerSVG.btnResetFilterClick(Sender: TObject);
+procedure TfmExplorerSVG.sbResetFilterClick(Sender: TObject);
 begin
   SearchBox.Text:='';
   LoadFilesDir(cbSelectedDir.Text, SearchBox.Text);
-end;
+  end;
 
 procedure TfmExplorerSVG.cbIconDirCloseUp(Sender: TObject);
 begin
@@ -973,6 +988,11 @@ begin
   pmiPasteImages.Enabled:=Clipboard.HasFormat(CF_HDROP);
   end;
 
+procedure TfmExplorerSVG.sbClearSuffixClick(Sender: TObject);
+begin
+  cbSuffix.Text:='';
+  end;
+
 procedure TfmExplorerSVG.rbUserSizeClick(Sender: TObject);
 begin
   cbAspectRatio.Enabled:=rbUserSize.Checked;
@@ -988,9 +1008,9 @@ var
   si : TSVGIconItem;
   se : string;
   i,w,h,n : integer;
-
 begin
   se:=cbPngDir.Text;
+  AddToHistory(cbSuffix);
   with ImageView do if SelCount=1 then begin
     si:=SVGIconImageList.SVGIconItems[Selected.ImageIndex];
     w:=round(si.SVG.Width); h:=round(si.SVG.Height);
@@ -1014,7 +1034,7 @@ begin
         w:=round(si.SVG.Width); h:=round(si.SVG.Height);
         end;
 //      IconSvg.Source:=si.SVG.Source;
-      SVGExportToPng(w,h,si.SVG,se,si.Name+PngExt,cbAspectRatio.Checked);
+      SVGExportToPng(w,h,si.SVG,se,InsertNameSuffix(si.Name,cbSuffix.Text),cbAspectRatio.Checked);
       inc(n);
       end;
     if n>0 then MessageDlg(Format(rsConverted,[n]),mtInformation,[mbOk],0,mbNo);
@@ -1052,7 +1072,7 @@ begin
 procedure TfmExplorerSVG.IconActionExecute(Sender: TObject);
 var
   si : TSVGIconItem;
-  se,s : string;
+  se : string;
   i,n,k : integer;
   SizeList   : array of integer;
   PngList    : TList;
@@ -1279,6 +1299,11 @@ begin
   sl.Free;
   end;
 
+procedure TfmExplorerSVG.pmiSelectAllClick(Sender: TObject);
+begin
+  ImageView.SelectAll;
+  end;
+
 procedure TfmExplorerSVG.pmiCopyNameClick(Sender: TObject);
 begin
   if ImageView.Selected <> nil then begin
@@ -1330,9 +1355,13 @@ begin
 end;
 
 procedure TfmExplorerSVG.SearchBoxInvokeSearch(Sender: TObject);
+var
+  s : string;
 begin
-  LoadFilesDir(cbSelectedDir.Text, SearchBox.Text);
-end;
+  s:=SearchBox.Text;
+  if (Pos('*',s)=0) and (Pos('?',s)=0) then s:='*'+s+'*';
+  LoadFilesDir(cbSelectedDir.Text,s);
+  end;
 
 procedure TfmExplorerSVG.SVGIconImageMouseDown(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);

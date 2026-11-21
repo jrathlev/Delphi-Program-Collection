@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SVG Explorer\n"
-"POT-Creation-Date: 2026-07-27 16:01+0200\n"
-"PO-Revision-Date: 2026-07-27 16:09+0200\n"
+"POT-Creation-Date: 2026-11-20 22:33+0100\n"
+"PO-Revision-Date: 2026-11-20 22:35+0100\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language: fr\n"
@@ -63,6 +63,11 @@ msgstr "Copier l'image dans le presse-papiers"
 msgid "Export PNG"
 msgstr "Exporter au format PNG"
 
+#. fmExplorerSVG.paPreview.pcTools.tsExport.Label4.Caption
+#: FExplorerSVG.dfm:746
+msgid "Name suffix"
+msgstr "Suffixe de nom"
+
 msgid "Keep aspect ratio"
 msgstr "Conserver les proportions"
 
@@ -102,6 +107,11 @@ msgstr "Copier les images"
 msgid "Paste images"
 msgstr "Coller des images"
 
+#. fmExplorerSVG.pmImages.pmiSelectAll.Caption
+#: FExplorerSVG.dfm:1177
+msgid "Select all "
+msgstr "Sélectionner tout"
+
 msgid "Delete..."
 msgstr "Supprimer..."
 
@@ -132,17 +142,14 @@ msgstr "Mettre à jour l'arborescence"
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "SVG Cleaner program"
-msgstr "Programme SVG Cleaner"
-
-msgid "exe files"
-msgstr "fichiers exe"
-
 msgid "Language"
 msgstr "Langue"
 
 msgid "About the program"
 msgstr "À propos du programme"
+
+msgid "SVG Cleaner program"
+msgstr "Programme SVG Cleaner"
 
 msgid "Do you really want to delete %u selected files?"
 msgstr "Voulez-vous vraiment supprimer %u fichiers sélectionnés ?"
@@ -194,9 +201,6 @@ msgstr "Impossible de renommer : le fichier « %s » existe déjà !"
 msgid "Image size"
 msgstr "Taille de l'image"
 
-msgid "Width/Height"
-msgstr "Largeur/Hauteur"
-
 msgid "%u SVG image(s) converted to PNG"
 msgstr "%u Image(s) SVG convertie(s) au format PNG"
 
@@ -242,6 +246,9 @@ msgstr "Ouvrez ce dossier avec Svg Explorer."
 msgid "Based on SVG Icon Explorer (%s)"
 msgstr "Basé sur SVG Icon Explorer (%s)"
 
+msgid "exe files"
+msgstr "fichiers exe"
+
 msgid "OK"
 msgstr "OK"
 
@@ -256,3 +263,6 @@ msgstr "Hauteur"
 
 msgid "Reset to original size"
 msgstr "Revenir à la taille d'origine"
+
+msgid "Size"
+msgstr "Taille"

@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-07-27 16:01+0200\n"
-"PO-Revision-Date: 2026-07-27 16:10+0200\n"
+"POT-Creation-Date: 2026-11-20 22:33+0100\n"
+"PO-Revision-Date: 2026-11-20 22:35+0100\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -61,6 +61,11 @@ msgstr "Copiar imagen al portapapeles"
 msgid "Export PNG"
 msgstr "Exportar PNG"
 
+#. fmExplorerSVG.paPreview.pcTools.tsExport.Label4.Caption
+#: FExplorerSVG.dfm:746
+msgid "Name suffix"
+msgstr "Sufijo de nombre"
+
 msgid "Keep aspect ratio"
 msgstr "Mantener la relación de aspecto"
 
@@ -100,6 +105,11 @@ msgstr "Copiar imágenes"
 msgid "Paste images"
 msgstr "Pegar imágenes"
 
+#. fmExplorerSVG.pmImages.pmiSelectAll.Caption
+#: FExplorerSVG.dfm:1177
+msgid "Select all "
+msgstr "Seleccionar todo"
+
 msgid "Delete..."
 msgstr "Eliminar ..."
 
@@ -130,17 +140,14 @@ msgstr "Actualizar vista de árbol"
 msgid "Cancel"
 msgstr "Cancelar"
 
-msgid "SVG Cleaner program"
-msgstr "Programa SVG Cleaner"
-
-msgid "exe files"
-msgstr "archivos exe"
-
 msgid "Language"
 msgstr "Lenguaje"
 
 msgid "About the program"
 msgstr "Acerca del programa"
+
+msgid "SVG Cleaner program"
+msgstr "Programa SVG Cleaner"
 
 msgid "Do you really want to delete %u selected files?"
 msgstr "¿De verdad quieres eliminar %u archivos seleccionados?"
@@ -194,9 +201,6 @@ msgstr "No se puede cambiar el nombre: ¡el archivo «%s» ya existe!"
 msgid "Image size"
 msgstr "Tamaño de imagen"
 
-msgid "Width/Height"
-msgstr "Ancho/Altura"
-
 msgid "%u SVG image(s) converted to PNG"
 msgstr "%u Imágenes SVG convertidas a PNG"
 
@@ -242,6 +246,9 @@ msgstr "Abre esta carpeta con Svg Explorer."
 msgid "Based on SVG Icon Explorer (%s)"
 msgstr "Basado en SVG Icon Explorer (%s)"
 
+msgid "exe files"
+msgstr "archivos exe"
+
 msgid "OK"
 msgstr "OK"
 
@@ -256,3 +263,6 @@ msgstr "Altura"
 
 msgid "Reset to original size"
 msgstr "Restablecer al tamaño original"
+
+msgid "Size"
+msgstr "Tamaño"
