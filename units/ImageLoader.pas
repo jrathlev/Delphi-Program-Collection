@@ -9,7 +9,7 @@
    Supported designs:              Commandline     cfg file        zip archive
    -----------------               -----------     --------        -----------
    - default: predesigned images                   IconStyle=0
-   - plain  : plain image set      /style:plain    IconStyle=1     default-plain.zip
+   - plain  : plain image set      /design:plain   IconStyle=1     default-plain.zip
 
    Requirements:
    -------------

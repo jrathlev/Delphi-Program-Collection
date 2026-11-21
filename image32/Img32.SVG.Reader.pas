@@ -3,9 +3,9 @@ unit Img32.SVG.Reader;
 (*******************************************************************************
 * Author    :  Angus Johnson                                                   *
 * Version   :  4.9                                                             *
-* Date      :  20 December 2025                                                *
+* Date      :  8 April 2026                                                    *
 * Website   :  https://www.angusj.com                                          *
-* Copyright :  Angus Johnson 2019-2025                                         *
+* Copyright :  Angus Johnson 2019-2026                                         *
 *                                                                              *
 * Purpose   :  Read SVG 2.0 files                                              *
 *                                                                              *
@@ -13,9 +13,6 @@ unit Img32.SVG.Reader;
 *              Boost Software License Ver 1                                    *
 *              https://www.boost.org/LICENSE_1_0.txt                           *
 *******************************************************************************)
-
-// changes: several try/except statements inserted to avoid access violations
-// when processing a few specific SVG images, JR, March 2026
 
 interface
 
@@ -275,6 +272,8 @@ type
     maskRec: TRect;
     procedure GetPaths(const drawDat: TDrawData); override;
     procedure ApplyMask(img: TImage32; const drawDat: TDrawData);
+  public
+    constructor Create(parent: TBaseElement; svgEl: TSvgXmlEl); override;
   end;
 
   TSymbolElement = class(TShapeElement)
@@ -1084,7 +1083,7 @@ var
 begin
   Result := -1;
   if FMod = 0 then Exit;
-  Hash := GetHash(Name);
+  Hash := GetHashCaseSensitive(Name);
   Result := FBuckets[(Hash and $7FFFFFFF) mod FMod];
   while (Result <> -1) and
     ((FItems[Result].Hash <> Hash) or
@@ -1102,14 +1101,17 @@ var
 begin
   Index := FindItemIndex(idName);
   if Index >= 0 then
+  begin
+    element.fId := ''; // ignore duplicate IDs
     Exit; // already exists so ignore;
+  end;
 
   // add new item
   if FCount = Length(FItems) then Grow;
   Index := FCount;
   Inc(FCount);
 
-  Hash := GetHash(idName);
+  Hash := GetHashCaseSensitive(idName);
   Bucket := @FBuckets[(Hash and $7FFFFFFF) mod FMod];
   Item := @FItems[Index];
   Item.Next := Bucket^;
@@ -1298,7 +1300,7 @@ var
   dstClipRec: TRect;
   filterEl  : TBaseElement;
   offsetX, offsetY: integer;
-  fr: TFillRule;
+  fr        : TFillRule;
 begin
   if fChilds.Count = 0 then Exit;
 
@@ -1318,15 +1320,13 @@ begin
     drawDat.clipElRef := '';
     with clipEl do
     begin
-      try
-        GetPaths(drawDat);
-        clipPaths := CopyPaths(drawPathsC);
-        AppendPath(clipPaths, drawPathsO);
-        MatrixApply(drawDat.matrix, clipPaths);
-        clipRec := Img32.Vector.GetBounds(clipPaths);
-      except;
-        Exit;
-      end;
+      GetPaths(drawDat);
+      clipPaths := CopyPaths(drawPathsC);
+      AppendPath(clipPaths, drawPathsO);
+      MatrixApply(drawDat.matrix, clipPaths);
+      clipRec := Img32.Vector.GetBounds(clipPaths);
+      clipRec.Left := Max(0, clipRec.Left);
+      clipRec.Top := Max(0, clipRec.Top);
     end;
     if IsEmptyRect(clipRec) then Exit;
     dstClipRec := clipRec; // save for blending tmpImg to image
@@ -1335,8 +1335,6 @@ begin
     // to minimize the size of the mask image.
     offsetX := clipRec.Left;
     offsetY := clipRec.Top;
-    if offsetX < 0 then offsetX := 0;
-    if offsetY < 0 then offsetY := 0;
     if (offsetX > 0) or (offsetY > 0) then
     begin
       MatrixTranslate(drawDat.matrix, -offsetX, -offsetY); // for DrawChildren
@@ -1390,9 +1388,8 @@ begin
       tmpImg.Free;
     end;
   end
-  else begin
-    try DrawChildrenAndFilter(image, drawDat, filterEl, True); except; end;
-    end;
+  else
+    DrawChildrenAndFilter(image, drawDat, filterEl, True);
 end;
 //------------------------------------------------------------------------------
 
@@ -1606,6 +1603,13 @@ end;
 
 //------------------------------------------------------------------------------
 // TMaskElement
+//------------------------------------------------------------------------------
+
+constructor TMaskElement.Create(parent: TBaseElement; svgEl: TSvgXmlEl);
+begin
+  inherited;
+  fDrawData.visible := false;
+end;
 //------------------------------------------------------------------------------
 
 procedure TMaskElement.GetPaths(const drawDat: TDrawData);
@@ -1960,8 +1964,9 @@ procedure TFilterElement.Clear;
 var
   i: integer;
 begin
-  for i := 0 to High(fImages) do
-    fImages[i].Free;
+  if Assigned(fImages) then
+    for i := 0 to High(fImages) do
+      fImages[i].Free;
   fImages := nil;
   fNames := nil;
   fLastImg := nil;
@@ -2096,7 +2101,7 @@ begin
 
   if not isIn then Exit;
 
-  case GetHash(name) of
+  case GetHashCaseInsensitive(name) of
     hBackgroundImage:
       Result.Copy(fSvgReader.BackgndImage, fFilterBounds, Result.Bounds);
     hBackgroundAlpha:
@@ -2731,6 +2736,7 @@ var
   clipPathEl  : TBaseElement;
   filterEl    : TBaseElement;
   maskEl      : TBaseElement;
+  el          : TBaseElement;
   clipPaths   : TPathsD;
   fillPaths   : TPathsD;
   di          : TDrawData;
@@ -2755,6 +2761,23 @@ begin
   clipRec2 := NullRect;
 
   maskEl := FindRefElement(drawDat.maskElRef);
+
+  // make sure that maskEl is not an ancestor of
+  // self, as this would cause unlimited recursion.
+  if Assigned(maskEl) then
+  begin
+    el := self.fParent;
+    while assigned(el) do
+    begin
+      if el = maskEl then
+      begin
+        maskEl := nil;
+        break;
+      end;
+      el := el.fParent;
+    end;
+  end;
+
   clipPathEl := FindRefElement(drawDat.clipElRef);
   filterEl := FindRefElement(drawDat.filterElRef);
 
@@ -3072,7 +3095,7 @@ var
   refEl: TBaseElement;
   endStyle: TEndStyle;
   joinStyle: TJoinStyle;
-  bounds: TRectD;
+  //bounds: TRectD;
   paths2: TPathsD;
   opacity: Byte;
 begin
@@ -3080,7 +3103,7 @@ begin
   MatrixExtractScale(drawDat.matrix, scale);
   joinStyle := fDrawData.strokeJoin;
 
-  bounds := fSvgReader.userSpaceBounds;
+  //bounds := fSvgReader.userSpaceBounds;
   with drawDat.strokeWidth do
   begin
     if not IsValid then
@@ -3088,7 +3111,8 @@ begin
     else if HasFontUnits then
       sw := GetValue(drawDat.fontInfo.size, GetRelFracLimit)
     else
-      sw := GetValueXY(bounds, 0);
+      sw := GetValueXY(drawDat.bounds, 0);
+      //sw := GetValueXY(bounds, 0);
   end;
 
   miterLim := drawDat.strokeMitLim;
@@ -4294,7 +4318,7 @@ begin
 end;
 //------------------------------------------------------------------------------
 
-function  TBaseElement.IsFirstChild: Boolean;
+function TBaseElement.IsFirstChild: Boolean;
 begin
   Result := not Assigned(fParent) or (self = fParent.fChilds[0]);
 end;
@@ -4312,7 +4336,7 @@ var
 begin
   for i := 0 to fChilds.Count -1 do
     with TBaseElement(fChilds[i]) do
-      if fDrawData.visible then try Draw(image, drawDat); except; end;
+      if fDrawData.visible then Draw(image, drawDat);
 end;
 //------------------------------------------------------------------------------
 
@@ -4647,7 +4671,7 @@ end;
 
 procedure Display_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
-  if GetHash(value) = hNone then
+  if GetHashCaseInsensitive(value) = hNone then
     aOwnerEl.fDrawData.visible := false;
 end;
 //------------------------------------------------------------------------------
@@ -4701,7 +4725,7 @@ end;
 procedure FontStyle_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   with aOwnerEl.fDrawData.FontInfo do
-    if GetHash(value) = hItalic then
+    if GetHashCaseInsensitive(value) = hItalic then
       italic := sfsItalic else
       italic := sfsNone;
 end;
@@ -4757,7 +4781,7 @@ end;
 procedure TextAlign_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   with aOwnerEl.fDrawData.FontInfo do
-    case GetHash(value) of
+    case GetHashCaseInsensitive(value) of
       hMiddle   : align := staCenter;
       hEnd      : align := staRight;
       hJustify  : align := staJustify;
@@ -4817,7 +4841,7 @@ procedure FilterUnits_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   if (aOwnerEl is TFilterElement) then
     with TFilterElement(aOwnerEl) do
-      fUnits := GetHash(value);
+      fUnits := GetHashCaseInsensitive(value);
 end;
 //------------------------------------------------------------------------------
 
@@ -4864,7 +4888,7 @@ procedure Operator_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   if (aOwnerEl is TFeCompositeElement) then
     with TFeCompositeElement(aOwnerEl) do
-      case GetHash(value) of
+      case GetHashCaseInsensitive(value) of
         hAtop       : compositeOp := coAtop;
         hIn         : compositeOp := coIn;
         hOut        : compositeOp := coOut;
@@ -4878,7 +4902,7 @@ end;
 procedure Orient_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   if (aOwnerEl is TMarkerElement) and
-    (GetHash(value) = hauto_045_start_045_reverse) then
+    (GetHashCaseInsensitive(value) = hauto_045_start_045_reverse) then
         TMarkerElement(aOwnerEl).autoStartReverse := true;
 end;
 //------------------------------------------------------------------------------
@@ -5071,7 +5095,7 @@ procedure GradientUnits_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
   if aOwnerEl is TFillElement then
     with TFillElement(aOwnerEl) do
-      units := GetHash(value);
+      units := GetHashCaseInsensitive(value);
 end;
 //------------------------------------------------------------------------------
 
@@ -5104,7 +5128,7 @@ end;
 
 procedure Visibility_Attrib(aOwnerEl: TBaseElement; const value: UTF8String);
 begin
-  case GetHash(value) of
+  case GetHashCaseInsensitive(value) of
     hCollapse: aOwnerEl.fDrawData.visible := false;
     hHidden: aOwnerEl.fDrawData.visible := false;
     hVisible: aOwnerEl.fDrawData.visible := true;
@@ -5649,7 +5673,7 @@ end;
 
 destructor TSvgReader.Destroy;
 begin
-  try Clear; except; end;
+  Clear;
   fSvgParser.Free;
   fIdList.Free;
 

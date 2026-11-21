@@ -18,7 +18,7 @@
 (* @abstract(Subroutines for drives and devices)
    @author(© Dr. J. Rathlev, D-24222 Schwentinental (kontakt(a)rathlev-home.de))
    @created(December 2016)
-   @lastmod(December 2023)
+   @lastmod(November 2026)
 *)
 
 unit WinDevUtils;
@@ -294,6 +294,10 @@ function FindFirstVolumeMountPoint(lpszRootPathName: LPCWSTR;
 {$EXTERNALSYM FindNextVolumeMountPoint}
 function FindNextVolumeMountPoint(hFindVolumeMountPoint: THandle;
   lpszVolumeMountPoint: LPWSTR; cchBufferLength: DWORD): BOOL; stdcall;
+
+{ ------------------------------------------------------------------- }
+{$EXTERNALSYM GetDevicePowerState}
+function GetDevicePowerState(hDevice : THandle; pfOn : BOOL) : BOOL; stdcall;
 
 implementation
 
@@ -708,5 +712,8 @@ function FindNextVolume; external kernel32 name 'FindNextVolumeW';
 //function FindVolumeClose; external kernel32 name 'FindVolumeClose';
 function FindFirstVolumeMountPoint; external kernel32 name 'FindFirstVolumeMountPointW';
 function FindNextVolumeMountPoint; external kernel32 name 'FindNextVolumeMountPointW';
+
+{ ------------------------------------------------------------------- }
+function GetDevicePowerState; external kernel32 name 'GetDevicePowerState';
 
 end.

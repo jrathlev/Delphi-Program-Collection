@@ -4,15 +4,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Dialogs\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-04 11:32+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:23+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: M.A.G. <xxxxx@gmail.com>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid "Show password"
@@ -93,6 +93,24 @@ msgstr "Información"
 msgid "Details"
 msgstr "Detalles"
 
+msgid "Edit items from list"
+msgstr "Editar elementos de la lista"
+
+msgid "Move item"
+msgstr "Mover el elemento"
+
+msgid "Move file up"
+msgstr "Mover fichero hacia arriba"
+
+msgid "Move file down"
+msgstr "Mover fichero hacia abajo"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Remove all"
+msgstr "Eliminar todo"
+
 msgid "Edit list entries"
 msgstr "Editar lista de entradas"
 
@@ -104,9 +122,6 @@ msgstr "Eliminar el elemento"
 
 msgid "Edit item"
 msgstr "Editar elemento"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Description:"
 msgstr "Descripción:"
@@ -128,6 +143,21 @@ msgstr "Añadir a la lista"
 
 msgid "Replace in list"
 msgstr "Sustituir en la lista"
+
+msgid "List of files:"
+msgstr "Lista de ficheros:"
+
+msgid "Common path:"
+msgstr "Ruta habitual:"
+
+msgid "Save list as new file"
+msgstr "Guardar lista como nuevo fichero"
+
+msgid "Remove file"
+msgstr "Quitar archivo"
+
+msgid "Add files"
+msgstr "Añadir ficheros"
 
 msgid "Text filter dialog"
 msgstr "Diálogo para filtrar texto"
@@ -300,6 +330,18 @@ msgstr "Pegar el contenido del Portapapeles"
 msgid "Skip"
 msgstr "Omitir"
 
+msgid "Select files"
+msgstr "Seleccionar archivos"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Size"
+msgstr "Tamaño"
+
 msgid "Add item"
 msgstr "Añadir un elemento"
 
@@ -321,23 +363,17 @@ msgstr "Por defecto"
 msgid "Remove all items"
 msgstr "﻿Eliminar todos los elementos"
 
-msgid "Remove all"
-msgstr "Eliminar todo"
-
-msgid "Move item"
-msgstr "Mover el elemento"
-
 msgid "Prompt"
 msgstr "Preguntar"
 
 msgid "Select items"
 msgstr "Seleccionar elementos"
 
-msgid "Select none"
-msgstr "Sin selección"
-
 msgid "Select all"
 msgstr "Seleccionar todo"
+
+msgid "Select none"
+msgstr "Sin selección"
 
 msgid "Select directory"
 msgstr "Seleccionar directorio"
@@ -380,6 +416,21 @@ msgstr "Eliminar la carpeta"
 
 msgid "Update"
 msgstr "Actualizar"
+
+msgid "My Documents"
+msgstr "Mis documentos"
+
+msgid "Go to last folder displayed"
+msgstr "Ir a la última carpeta visualizada"
+
+msgid "Filename:"
+msgstr "Nombre de fichero:"
+
+msgid "File type:"
+msgstr "Tipo de fichero:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Todos los ficheros (*.*)|*.*"
 
 msgid "Show text"
 msgstr "Mostrar texto"
@@ -426,6 +477,12 @@ msgstr "&Si"
 msgid "No"
 msgstr "No"
 
+msgid "&Erase"
+msgstr "&Borrar"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
 msgid "Status"
 msgstr "Estado"
 
@@ -449,6 +506,12 @@ msgstr "Aplicación (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Eliminar aplicación: \"%s\"?"
+
+msgid "Add %s"
+msgstr "Añadir %s"
+
+msgid "Replace %s"
+msgstr "Sustituye %s"
 
 msgid "Item \"%s\" already exists!"
 msgstr "El elemento \"%s\" ya existe!"
@@ -577,6 +640,9 @@ msgstr ""
 msgid " free of "
 msgstr " libre de "
 
+msgid "Directory is not empty, delete anyway?"
+msgstr "El directorio no está vacío, borrar de todas maneras?"
+
 msgid " Line: %u of %u"
 msgstr " Línea: %u de %u"
 
@@ -595,7 +661,6 @@ msgstr "Fichero: "
 msgid "Print selected lines?"
 msgstr "¿Imprimir las líneas seleccionadas?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Guardar archivo de texto como archivo zip"
 
@@ -618,6 +683,13 @@ msgstr ""
 
 msgid "No further errors!"
 msgstr "Sin errores adicionales!"
+
+msgid "Page: "
+msgstr "Página: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Archivo: \"%s\" no encontrado!"
 
 msgid "Invalid input"
 msgstr "Entrada no válida"

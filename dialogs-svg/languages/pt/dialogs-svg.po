@@ -6,15 +6,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Delphi dialogs\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-04 11:32+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:23+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: Havokdan <havokdan@yahoo.com.br>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid "Show password"
@@ -95,6 +95,24 @@ msgstr "Informações"
 msgid "Details"
 msgstr "Detalhes"
 
+msgid "Edit items from list"
+msgstr "Editar itens da lista"
+
+msgid "Move item"
+msgstr "Mover item"
+
+msgid "Move file up"
+msgstr "Mover arquivo para cima"
+
+msgid "Move file down"
+msgstr "Mover arquivo para baixo"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Remove all"
+msgstr "Remover tudo"
+
 msgid "Edit list entries"
 msgstr "Editar entradas da lista"
 
@@ -106,9 +124,6 @@ msgstr "Remover item"
 
 msgid "Edit item"
 msgstr "Editar item"
-
-msgid "Edit"
-msgstr "Editar"
 
 msgid "Description:"
 msgstr "Descrição:"
@@ -130,6 +145,21 @@ msgstr "Adicionar à lista"
 
 msgid "Replace in list"
 msgstr "Substituir na lista"
+
+msgid "List of files:"
+msgstr "Lista de arquivos:"
+
+msgid "Common path:"
+msgstr "Caminho comum:"
+
+msgid "Save list as new file"
+msgstr "Salvar lista como novo arquivo"
+
+msgid "Remove file"
+msgstr "Remover arquivo"
+
+msgid "Add files"
+msgstr "Adicionar arquivos"
 
 msgid "Text filter dialog"
 msgstr "Caixa de diálogo do filtro de texto"
@@ -302,6 +332,18 @@ msgstr "Colar da área de transferência"
 msgid "Skip"
 msgstr "Ignorar"
 
+msgid "Select files"
+msgstr "Selecionar arquivos"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Size"
+msgstr "Tamanho"
+
 msgid "Add item"
 msgstr "Adicionar Item"
 
@@ -323,23 +365,17 @@ msgstr "Padrão"
 msgid "Remove all items"
 msgstr "Remover todos os itens"
 
-msgid "Remove all"
-msgstr "Remover tudo"
-
-msgid "Move item"
-msgstr "Mover item"
-
 msgid "Prompt"
 msgstr "Perguntar"
 
 msgid "Select items"
 msgstr "Selecionar itens"
 
-msgid "Select none"
-msgstr "Selecionar nenhum"
-
 msgid "Select all"
 msgstr "Selecionar tudo"
+
+msgid "Select none"
+msgstr "Selecionar nenhum"
 
 msgid "Select directory"
 msgstr "Selecionar diretórios"
@@ -382,6 +418,21 @@ msgstr "Apagar pasta"
 
 msgid "Update"
 msgstr "Atualizar"
+
+msgid "My Documents"
+msgstr "Meus Documentos"
+
+msgid "Go to last folder displayed"
+msgstr "Ir para a última pasta exibida"
+
+msgid "Filename:"
+msgstr "Nome do arquivo:"
+
+msgid "File type:"
+msgstr "Tipo de arquivo:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Todos os arquivos (*.*)|*.*"
 
 msgid "Show text"
 msgstr "Mostrar texto"
@@ -428,6 +479,12 @@ msgstr "&Sim"
 msgid "No"
 msgstr "Não"
 
+msgid "&Erase"
+msgstr "&Apagar"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
 msgid "Status"
 msgstr "Status"
 
@@ -451,6 +508,12 @@ msgstr "Aplicação (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Remover a aplicação: \"%s\"?"
+
+msgid "Add %s"
+msgstr "Adicionar %s"
+
+msgid "Replace %s"
+msgstr "Substitua %s"
 
 msgid "Item \"%s\" already exists!"
 msgstr "O elemento \"%s\" já existe!"
@@ -579,6 +642,10 @@ msgstr ""
 msgid " free of "
 msgstr " livre de "
 
+msgid "Directory is not empty, delete anyway?"
+msgstr ""
+"Diretório não está vazio, apagar de qualquer forma?"
+
 msgid " Line: %u of %u"
 msgstr " Linha %u de %u"
 
@@ -597,7 +664,6 @@ msgstr "Arquivo: "
 msgid "Print selected lines?"
 msgstr "Imprimir linhas selecionadas?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Salvar arquivo de texto como arquivo zip"
 
@@ -619,6 +685,13 @@ msgstr ""
 
 msgid "No further errors!"
 msgstr "Sem mais erros!"
+
+msgid "Page: "
+msgstr "Página: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Arquivo: \"%s\" não encontrado!"
 
 msgid "Invalid input"
 msgstr "Entrada inválida"

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Delphi dialogs\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-05 12:13+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:26+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: Kopejkin (kopejkin.ru@gmail.com)\n"
 "Language: uk\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11) ? 0 : "
 "((n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20)) ? 1 : 2);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid "Show password"
@@ -92,6 +92,24 @@ msgstr "Інформація"
 msgid "Details"
 msgstr "Деталі"
 
+msgid "Edit items from list"
+msgstr "Редагування елементів зі списку"
+
+msgid "Move item"
+msgstr "Переміщення"
+
+msgid "Move file up"
+msgstr "Перемістити файл вище"
+
+msgid "Move file down"
+msgstr "Перемістити файл нижче"
+
+msgid "Edit"
+msgstr "Змінити"
+
+msgid "Remove all"
+msgstr "Видалити всі"
+
 msgid "Edit list entries"
 msgstr "Редагування списку записів"
 
@@ -103,9 +121,6 @@ msgstr "Видалити елемент"
 
 msgid "Edit item"
 msgstr "Редагування елемента"
-
-msgid "Edit"
-msgstr "Змінити"
 
 msgid "Description:"
 msgstr "Опис:"
@@ -127,6 +142,21 @@ msgstr "Додати до списку"
 
 msgid "Replace in list"
 msgstr "Замінити у списку"
+
+msgid "List of files:"
+msgstr "Список файлів:"
+
+msgid "Common path:"
+msgstr "Загальний шлях:"
+
+msgid "Save list as new file"
+msgstr "Збережіть список у новому файлі"
+
+msgid "Remove file"
+msgstr "Видалити файл"
+
+msgid "Add files"
+msgstr "Додати файли"
 
 msgid "Text filter dialog"
 msgstr "Діалог фільтру тексту"
@@ -299,6 +329,18 @@ msgstr "Вставити з буфера обміну"
 msgid "Skip"
 msgstr "Пропустити"
 
+msgid "Select files"
+msgstr "Вибрати файли"
+
+msgid "Name"
+msgstr "Ім'я"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Size"
+msgstr "Розмір"
+
 msgid "Add item"
 msgstr "Додати елемент"
 
@@ -320,23 +362,17 @@ msgstr "Як усталено"
 msgid "Remove all items"
 msgstr "Видалити всі продукті"
 
-msgid "Remove all"
-msgstr "Видалити всі"
-
-msgid "Move item"
-msgstr "Переміщення"
-
 msgid "Prompt"
 msgstr "Запит"
 
 msgid "Select items"
 msgstr "Вибрати елементи"
 
-msgid "Select none"
-msgstr "Очистити вибір"
-
 msgid "Select all"
 msgstr "Вибрати всі"
+
+msgid "Select none"
+msgstr "Очистити вибір"
 
 msgid "Select directory"
 msgstr "Вибрати каталог"
@@ -379,6 +415,21 @@ msgstr "Видалити папку"
 
 msgid "Update"
 msgstr "Оновлення"
+
+msgid "My Documents"
+msgstr "Мої документи"
+
+msgid "Go to last folder displayed"
+msgstr "Перейти до останньої папки, що переглядається"
+
+msgid "Filename:"
+msgstr "Ім'я файлу:"
+
+msgid "File type:"
+msgstr "Тип файлу:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Всі файли (*.*)|*.*"
 
 msgid "Show text"
 msgstr "Показати текст"
@@ -425,6 +476,12 @@ msgstr "&Так"
 msgid "No"
 msgstr "Ні"
 
+msgid "&Erase"
+msgstr "&Стерти"
+
+msgid "&Copy"
+msgstr "&Копіювати"
+
 msgid "Status"
 msgstr "Стан"
 
@@ -448,6 +505,12 @@ msgstr "Застосування (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Видалити програму: \"%s\"?"
+
+msgid "Add %s"
+msgstr "Додати %s"
+
+msgid "Replace %s"
+msgstr "Замінити %s"
 
 msgid "Item \"%s\" already exists!"
 msgstr "Елемент \"%s\" вже існує!"
@@ -576,6 +639,9 @@ msgstr ""
 msgid " free of "
 msgstr " вільно з "
 
+msgid "Directory is not empty, delete anyway?"
+msgstr "Каталог не порожній, але все одно видалити?"
+
 msgid " Line: %u of %u"
 msgstr " Рядок: %u з %u"
 
@@ -594,7 +660,6 @@ msgstr "Файл: "
 msgid "Print selected lines?"
 msgstr "Роздрукувати вибрані рядки?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Збережіть текстовий файл у zip-архіві"
 
@@ -617,6 +682,13 @@ msgstr ""
 
 msgid "No further errors!"
 msgstr "Немає інших помилок!"
+
+msgid "Page: "
+msgstr "Сторінка"
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Файл: «%s» не знайдено!"
 
 msgid "Invalid input"
 msgstr "Неприпустиме введення"

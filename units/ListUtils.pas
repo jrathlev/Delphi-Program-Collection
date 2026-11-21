@@ -48,6 +48,8 @@ procedure LoadHistory (IniFile : TCustomIniFile; const Section,Ident : string;
                        Combo : TComboBox; MaxHist : integer = -1; CvQuote : boolean = false); overload;
 procedure LoadHistoryList (IniFile : TCustomIniFile; const Section : string;
                        Combo : TComboBox; MaxHist : integer = -1; CvQuote : boolean = false); overload;
+procedure LoadHistoryList (const IniName,Section : string;
+                       Combo : TComboBox; MaxHist : integer = -1; CvQuote : boolean = false); overload;
 procedure LoadHistoryList (IniFile : TCustomIniFile; const Section,Ident : string;
                        Combo : TComboBox; MaxHist : integer = -1; CvQuote : boolean = false); overload;
 procedure LoadHistory (const IniName,Section,Ident : string;
@@ -84,7 +86,8 @@ procedure AddToHistory (Combo : TComboBox; const hs : string); overload;
 procedure AddToHistory (Combo : TComboBox); overload;
 procedure UpdateHistory (Combo : TComboBox);
 procedure AddToHistoryList (Combo : TComboBox; const hs : string);
-procedure RemoveFromHistory (History : TStrings; const hs : string);
+procedure RemoveFromHistory (History : TStrings; const hs : string); overload;
+procedure RemoveFromHistory (Combo : TComboBox; const hs : string); overload;
 
 { ---------------------------------------------------------------- }
 // Combo box list management
@@ -194,6 +197,16 @@ begin
     LoadHistory(IniFile,Section,'',Items,n,CvQuote);
     if Items.Count>0 then ItemIndex:=0;
     end;
+  end;
+
+procedure LoadHistoryList (const IniName,Section : string;
+                       Combo : TComboBox; MaxHist : integer = -1; CvQuote : boolean = false);
+var
+  IniFile : TMemIniFile;
+begin
+  IniFile:=TMemIniFile.Create(IniName);
+  LoadHistoryList(IniFile,Section,Combo,MaxHist,CvQuote);
+  IniFile.Free;
   end;
 
 procedure LoadHistoryList (IniFile : TCustomIniFile; const Section,Ident : string;
@@ -341,7 +354,7 @@ procedure AddToHistory (History : TStrings; const hs : string; MaxCount : intege
 var
   n : integer;
 begin
-if length(hs)>0 then with History do begin
+  if length(hs)>0 then with History do begin
     n:=IndexOf(hs);
     if n<0 then begin
       if Count>=MaxCount then Delete (Count-1);
@@ -395,6 +408,14 @@ begin
   if length(hs)>0 then with History do begin
     n:=IndexOf(hs);
     if n>=0 then Delete(n);
+    end;
+  end;
+
+procedure RemoveFromHistory (Combo : TComboBox; const hs : string);
+begin
+  with Combo do begin
+    RemoveFromHistory(Items,hs);
+    if Items.Count>0 then ItemIndex:=0;
     end;
   end;
 

@@ -279,7 +279,7 @@ msgstr ""
 
 #  Seems like a Font.Name extract
 #. ShowTextDialog.Memo.Font.Name
-#: ShowMemo.dfm:235
+#: ShowMemo.dfm:238
 #. ShowtextDialog.Memo.Font.Name
 #: ShowText.dfm:122
 msgid "Courier New"
@@ -553,6 +553,8 @@ msgstr ""
 #: CharTableDlg.dfm:36
 #. DetailInfoDialog.Font.Name
 #: DetailInfoDlg.dfm:12
+#. EditDirListDialog.Font.Name
+#: EditDirListDlg.dfm:12
 #. EditFileListDialog.Font.Name
 #: EditFileListDlg.dfm:12
 #. EditHistListDialog.Font.Name
@@ -628,7 +630,7 @@ msgstr ""
 #. ShowTextDialog.Font.Name
 #: ShowMemo.dfm:12
 #. ShowTextDialog.FontDialog.Font.Name
-#: ShowMemo.dfm:265
+#: ShowMemo.dfm:270
 #. ShowMsgDialog.Font.Name
 #: ShowMessageDlg.dfm:12
 #. ShowMsgDialog.stInfo.Font.Name
@@ -705,7 +707,7 @@ msgid "WebView"
 msgstr ""
 
 #. ShowTextDialog.SaveDialog.DefaultExt
-#: ShowMemo.dfm:1112
+#: ShowMemo.dfm:1117
 msgid "zip"
 msgstr ""
 

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Delphi dialogs\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-05 12:12+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:25+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: Kopejkin, Ivan Laktionov\n"
 "Language: ru\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 "
 "&& n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid "Show password"
@@ -92,6 +92,24 @@ msgstr "Информация"
 msgid "Details"
 msgstr "Детали"
 
+msgid "Edit items from list"
+msgstr "Правка элементов из списка"
+
+msgid "Move item"
+msgstr "Перемещение"
+
+msgid "Move file up"
+msgstr "Переместить файл выше"
+
+msgid "Move file down"
+msgstr "Переместить файл ниже"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Remove all"
+msgstr "Удалить все"
+
 msgid "Edit list entries"
 msgstr "Правка списка записей"
 
@@ -103,9 +121,6 @@ msgstr "Удалить элемент"
 
 msgid "Edit item"
 msgstr "Правка элемента"
-
-msgid "Edit"
-msgstr "Изменить"
 
 msgid "Description:"
 msgstr "Описание:"
@@ -127,6 +142,21 @@ msgstr "Добавить в список"
 
 msgid "Replace in list"
 msgstr "Заменить в списке"
+
+msgid "List of files:"
+msgstr "Список файлов:"
+
+msgid "Common path:"
+msgstr "Общий путь:"
+
+msgid "Save list as new file"
+msgstr "Сохранить список в новом файле"
+
+msgid "Remove file"
+msgstr "Удалить файл"
+
+msgid "Add files"
+msgstr "Добавьте файлы"
 
 msgid "Text filter dialog"
 msgstr "Диалог фильтра текста"
@@ -299,6 +329,18 @@ msgstr "Паста из буфера обмена"
 msgid "Skip"
 msgstr "Пропустить"
 
+msgid "Select files"
+msgstr "Выбрать файлы"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Size"
+msgstr "Размер"
+
 msgid "Add item"
 msgstr "Добавить элемент"
 
@@ -320,23 +362,17 @@ msgstr "Стандарт"
 msgid "Remove all items"
 msgstr "Удалить все элементы"
 
-msgid "Remove all"
-msgstr "Удалить все"
-
-msgid "Move item"
-msgstr "Перемещение"
-
 msgid "Prompt"
 msgstr "Подсказка"
 
 msgid "Select items"
 msgstr "Выбрать элементы"
 
-msgid "Select none"
-msgstr "Очистить выбор"
-
 msgid "Select all"
 msgstr "Выбрать все"
+
+msgid "Select none"
+msgstr "Очистить выбор"
 
 msgid "Select directory"
 msgstr "Выбрать каталог"
@@ -379,6 +415,21 @@ msgstr "Удалить папку"
 
 msgid "Update"
 msgstr "Обновить"
+
+msgid "My Documents"
+msgstr "Мои документы"
+
+msgid "Go to last folder displayed"
+msgstr "Перейти к последней просматриваемой папке"
+
+msgid "Filename:"
+msgstr "Имя файла:"
+
+msgid "File type:"
+msgstr "Тип файла:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Все файлы (*.*)|*.*"
 
 msgid "Show text"
 msgstr "Показать текст"
@@ -425,6 +476,12 @@ msgstr "&Да"
 msgid "No"
 msgstr "Нет"
 
+msgid "&Erase"
+msgstr "&Стереть"
+
+msgid "&Copy"
+msgstr "&Копировать"
+
 msgid "Status"
 msgstr "Статус"
 
@@ -448,6 +505,12 @@ msgstr "Применение (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Удалить приложение: \"%s\"?"
+
+msgid "Add %s"
+msgstr "Добавить %s"
+
+msgid "Replace %s"
+msgstr "Заменить %s"
 
 msgid "Item \"%s\" already exists!"
 msgstr "Элемент \"%s\" уже существует"
@@ -576,6 +639,9 @@ msgstr ""
 msgid " free of "
 msgstr " свободно из "
 
+msgid "Directory is not empty, delete anyway?"
+msgstr "Каталог не пустой! Удалить так или иначе?"
+
 msgid " Line: %u of %u"
 msgstr " Строка: %u из %u"
 
@@ -594,7 +660,6 @@ msgstr "Файл: "
 msgid "Print selected lines?"
 msgstr "Распечатать выбранные строки?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Сохранить текстовый файл в виде zip-архива"
 
@@ -617,6 +682,13 @@ msgstr ""
 
 msgid "No further errors!"
 msgstr "Нет других ошибок!"
+
+msgid "Page: "
+msgstr "Страница: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Файл: \"%s\" не найден!"
 
 msgid "Invalid input"
 msgstr "Недопустимый ввод"

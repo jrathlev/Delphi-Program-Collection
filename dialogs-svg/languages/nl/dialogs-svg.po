@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Delphi dialogs - Dutch "
 "translation\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-04 11:33+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:24+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-"
 "home.de>\n"
 "Language-Team: TheDutchJewel "
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 # Kennwort anzeigen
@@ -115,6 +115,27 @@ msgstr "Informatie"
 msgid "Details"
 msgstr "Details"
 
+# Eintrag bearbeiten
+msgid "Edit items from list"
+msgstr "Lijstitems bewerken"
+
+# Eintrag verschieben
+msgid "Move item"
+msgstr "Item verplaatsen"
+
+msgid "Move file up"
+msgstr "Bestand omhoog verplaatsen"
+
+msgid "Move file down"
+msgstr "Bestand omlaag verplaatsen"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+# Alle löschen
+msgid "Remove all"
+msgstr "Alle verwijderen"
+
 # Listeneinträge bearbeiten
 msgid "Edit list entries"
 msgstr "Bewerk lijstitems"
@@ -130,9 +151,6 @@ msgstr "Item verwijderen"
 # Eintrag bearbeiten
 msgid "Edit item"
 msgstr "Item bewerken"
-
-msgid "Edit"
-msgstr "Bewerken"
 
 # Beschreibung:
 msgid "Description:"
@@ -161,6 +179,21 @@ msgstr "Toevoegen aan lijst"
 # In Liste ersetzen
 msgid "Replace in list"
 msgstr "Vervangen in lijst"
+
+msgid "List of files:"
+msgstr "Lijst van bestanden:"
+
+msgid "Common path:"
+msgstr "Gemeenschappelijk pad:"
+
+msgid "Save list as new file"
+msgstr "Lijst opslaan als nieuw bestand"
+
+msgid "Remove file"
+msgstr "Bestand verwijderen"
+
+msgid "Add files"
+msgstr "Bestanden toevoegen"
 
 # Textfilter-Dialog
 msgid "Text filter dialog"
@@ -381,6 +414,19 @@ msgstr "Plakken vanaf klembord"
 msgid "Skip"
 msgstr "Overslaan"
 
+msgid "Select files"
+msgstr "Selecteer bestanden"
+
+# Name:
+msgid "Name"
+msgstr "Naam"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Size"
+msgstr "Grootte"
+
 # Eintrag hinzufügen
 msgid "Add item"
 msgstr "Item toevoegen"
@@ -407,14 +453,6 @@ msgstr "Standaard"
 msgid "Remove all items"
 msgstr "Verwijder alle items"
 
-# Alle löschen
-msgid "Remove all"
-msgstr "Alle verwijderen"
-
-# Eintrag verschieben
-msgid "Move item"
-msgstr "Item verplaatsen"
-
 msgid "Prompt"
 msgstr "Vragen"
 
@@ -422,13 +460,13 @@ msgstr "Vragen"
 msgid "Select items"
 msgstr "Item selecteren"
 
-# Keine auswählen
-msgid "Select none"
-msgstr "Selecteer geen"
-
 # Alle auswählen
 msgid "Select all"
 msgstr "Selecteer alle"
+
+# Keine auswählen
+msgid "Select none"
+msgstr "Selecteer geen"
 
 # Verzeichnis auswählen
 msgid "Select directory"
@@ -485,6 +523,21 @@ msgstr "Map verwijderen"
 # Aktualisieren
 msgid "Update"
 msgstr "Update"
+
+msgid "My Documents"
+msgstr "Mijn documenten"
+
+msgid "Go to last folder displayed"
+msgstr "Naar laatste getoonde map"
+
+msgid "Filename:"
+msgstr "Bestandsnaam:"
+
+msgid "File type:"
+msgstr "Bestandstype:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Alle bestanden (*.*)|*.*"
 
 # Text anzeigen
 msgid "Show text"
@@ -544,6 +597,13 @@ msgstr "&Ja"
 msgid "No"
 msgstr "Nee"
 
+msgid "&Erase"
+msgstr "&Wissen"
+
+# &Überspringen
+msgid "&Copy"
+msgstr "&Kopiëren"
+
 # Status
 msgid "Status"
 msgstr "Status"
@@ -574,6 +634,12 @@ msgstr "Toepassing (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Toepassing verwijderen: \"%s\"?"
+
+msgid "Add %s"
+msgstr "%s toevoegen"
+
+msgid "Replace %s"
+msgstr "%s vervangen"
 
 msgid "Item \"%s\" already exists!"
 msgstr "Lijstitem \"%s\" al bestaat!"
@@ -741,6 +807,10 @@ msgstr ""
 msgid " free of "
 msgstr " vrij van "
 
+# Verzeichnis:
+msgid "Directory is not empty, delete anyway?"
+msgstr "Map is niet leeg, toch verwijderen?"
+
 #  Zeile: %u von %u
 msgid " Line: %u of %u"
 msgstr " Rij: %u van %u"
@@ -765,7 +835,6 @@ msgstr "Bestand: "
 msgid "Print selected lines?"
 msgstr "Geselecteerde rijen afdrukken?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Tekstbestand opslaan als zip-archief"
 
@@ -792,6 +861,14 @@ msgstr ""
 # Keine weitereren Fehler!
 msgid "No further errors!"
 msgstr "Geen andere fouten!"
+
+# Seite: %u
+msgid "Page: "
+msgstr "Pagina: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Bestand: \"%s\" niet gevonden!"
 
 # Ungültige Eingabe
 msgid "Invalid input"

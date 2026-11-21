@@ -714,7 +714,7 @@ var
       end
     else begin
       bomu:=AEnc.GetPreamble;
-      if CompareMem(@buf[0],@bomu[0],length(bomu)) then Result:=length(bomu);
+      if (length(bomu)>0) and CompareMem(@buf[0],@bomu[0],length(bomu)) then Result:=length(bomu);
       end;
     end;
 

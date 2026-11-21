@@ -739,7 +739,7 @@ var
 
   // replacement for TEncoding.GetBufferEncoding
   // checks for UTF8 if no BOM found
-  function GetEncoding (const Buf : TBytes;  var AEnc : TEncoding; DefEnc : TEncoding) : integer;
+  function GetEncodingEx (const Buf : TBytes;  var AEnc : TEncoding; DefEnc : TEncoding) : integer;
   var
     bom8,bomu : TBytes;
   begin
@@ -758,7 +758,7 @@ var
       end
     else begin
       bomu:=AEnc.GetPreamble;
-      if CompareMem(@buf[0],@bomu[0],length(bomu)) then Result:=length(bomu);
+      if (length(bomu)>0) and CompareMem(@buf[0],@bomu[0],length(bomu)) then Result:=length(bomu);
       end;
     end;
 
@@ -798,7 +798,7 @@ begin
 //        SetLength(Buffer,j);
         if FCodePage>0 then Enc:=TEncoding.GetEncoding(FCodePage) else Enc:=nil;
 //        Size:=TEncoding.GetBufferEncoding(Buffer,Enc,DefaultEncoding);
-        Size:=GetEncoding(Buffer,Enc,DefaultEncoding);
+        Size:=GetEncodingEx(Buffer,Enc,DefaultEncoding);
         try
           Text:=Enc.GetString(Buffer,Size,Length(Buffer)-Size);
           StatusBar.Panels[1].Text:=GetEncodingName(Enc.CodePage);

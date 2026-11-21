@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Dialogs\n"
-"POT-Creation-Date: 2026-03-24 13:12+0100\n"
-"PO-Revision-Date: 2026-03-24 13:14+0100\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:24+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: bovirus <bovirus@gmail.com>\n"
 "Language: it\n"
@@ -285,8 +285,7 @@ msgid "SMTP server:"
 msgstr "Server SMTP:"
 
 msgid "Click button to enter password"
-msgstr "Per inserire la password fai clic sul "
-"pulsante"
+msgstr "Per inserire la password fai clic sul pulsante"
 
 msgid "Enable mail delivery"
 msgstr "Attiva invio mail"
@@ -307,8 +306,7 @@ msgid "Always (implicit)"
 msgstr "Sempre (implicito)"
 
 msgid "Write communication log to file"
-msgstr "Scrivi registro di comunicazione nel "
-"file"
+msgstr "Scrivi registro di comunicazione nel file"
 
 msgid "Enter password:"
 msgstr "Inserisci password:"
@@ -500,8 +498,7 @@ msgid "Save as:"
 msgstr "Salva come:"
 
 msgid "Minimum length of password is %u characters"
-msgstr "La lunghezza minima della password è di %u "
-"caratteri"
+msgstr "La lunghezza minima della password è di %u caratteri"
 
 msgid "Passwords do not match!"
 msgstr "La password non corrisponde!"
@@ -512,11 +509,9 @@ msgstr "Applicazione (%s)"
 msgid "Remove application: \"%s\"?"
 msgstr "Vuoi rimuovere l'applicazione: \"%s\"?"
 
-#: EditFileListDlg.pas:106
 msgid "Add %s"
 msgstr "Aggiungi %s"
 
-#: EditFileListDlg.pas:137
 msgid "Replace %s"
 msgstr "Sostituisci %s"
 
@@ -532,9 +527,11 @@ msgstr "Descrizione"
 msgid "Filter"
 msgstr "Filtro"
 
-msgid "Invalid filter mask!\n"
+msgid ""
+"Invalid filter mask!\n"
 "Should resemble %s or %s"
-msgstr "Maschera filtro non valida!\n"
+msgstr ""
+"Maschera filtro non valida!\n"
 "Dovrebbe assomigliare a %s oppure %s"
 
 msgid "FTP connection"
@@ -543,10 +540,12 @@ msgstr "Connessione FTP"
 msgid "Searching for directories"
 msgstr "Cerca per cartella"
 
-msgid "Connection to FTP server: %s:%u\n"
+msgid ""
+"Connection to FTP server: %s:%u\n"
 "for user: %s\n"
 "requires a password!"
-msgstr "La connessione al server FTP: %s:%u\n"
+msgstr ""
+"La connessione al server FTP: %s:%u\n"
 "per l'utente: %s\n"
 "richiede la password!"
 
@@ -571,10 +570,12 @@ msgstr "Nuova destinatario email"
 msgid "Address:"
 msgstr "Indirizzo:"
 
-msgid "Remove recipient:\n"
+msgid ""
+"Remove recipient:\n"
 "%s\n"
 "from list?"
-msgstr "Vuoi rimuovere il destinatario:\n"
+msgstr ""
+"Vuoi rimuovere il destinatario:\n"
 "%s\n"
 "dall'elenco?"
 
@@ -596,17 +597,21 @@ msgstr "Vuoi rimuovere l'elemento: \"%s\"?"
 msgid "Default: "
 msgstr "Predefinita: "
 
-msgid "Directory not found:\n"
+msgid ""
+"Directory not found:\n"
 "%s!"
-msgstr "Cartella non trovata:\n"
+msgstr ""
+"Cartella non trovata:\n"
 "%s!"
 
 msgid "New subdirectory:"
 msgstr "Nuova sotto cartella:"
 
-msgid "Could not create directory:\n"
+msgid ""
+"Could not create directory:\n"
 "%s!"
-msgstr "Impossibile creare la cartella:\n"
+msgstr ""
+"Impossibile creare la cartella:\n"
 "%s!"
 
 msgid "Delete directory"
@@ -627,13 +632,18 @@ msgstr "Eliminate %u cartelle con %u file!"
 msgid "%s moved to Recycle Bin!"
 msgstr "%s spostato nel Cestino!"
 
-msgid "Error deleting directory:\n"
+msgid ""
+"Error deleting directory:\n"
 "%s!"
-msgstr "Errore nell'eliminazione della cartella:\n"
+msgstr ""
+"Errore nell'eliminazione della cartella:\n"
 "%s!"
 
 msgid " free of "
 msgstr " liberi su "
+
+msgid "Directory is not empty, delete anyway?"
+msgstr "Cartella non vuota, cancellare ugualmente?"
 
 msgid " Line: %u of %u"
 msgstr " Linea: %u di %u"
@@ -654,8 +664,7 @@ msgid "Print selected lines?"
 msgstr "Vuoi stampare le linee selezionate?"
 
 msgid "Save text file as zip archive"
-msgstr "Salvare un file di testo come archivio "
-"zip"
+msgstr "Salvare un file di testo come archivio zip"
 
 msgid "Zip archives"
 msgstr "Archivi zip"
@@ -669,13 +678,20 @@ msgstr "\"%s\" non trovato!"
 msgid "No further sections!"
 msgstr "Non ci sono ulteriori sezioni!"
 
-msgid "Invalid code page - Windows default is "
-"used!"
-msgstr "Pagina codice non valida: verrà usato il valore predefinito di "
+msgid "Invalid code page - Windows default is used!"
+msgstr ""
+"Pagina codice non valida: verrà usato il valore predefinito di "
 "Windows!"
 
 msgid "No further errors!"
 msgstr "Non ci sono ulteriori errori!"
+
+msgid "Page: "
+msgstr "Pagina: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "File: \"%s\" non trovato!"
 
 msgid "Invalid input"
 msgstr "Input non valido"
@@ -685,4 +701,3 @@ msgstr "Verifica %s non riuscita!"
 
 msgid "%s hash file not found!"
 msgstr "Nessun file hash %s trovato!"
-

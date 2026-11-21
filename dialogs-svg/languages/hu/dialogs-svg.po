@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Dialogs\n"
-"POT-Creation-Date: 2025-04-04 11:31+0200\n"
-"PO-Revision-Date: 2025-04-05 12:12+0200\n"
+"POT-Creation-Date: 2026-09-28 13:33+0200\n"
+"PO-Revision-Date: 2026-09-28 14:24+0200\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: Robert Kovacs <info@korosoft.hu>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
 
 msgid "Show password"
@@ -90,6 +90,24 @@ msgstr "Információ"
 msgid "Details"
 msgstr "Részletek"
 
+msgid "Edit items from list"
+msgstr "Listából szerkeszt"
+
+msgid "Move item"
+msgstr "Mozgatás"
+
+msgid "Move file up"
+msgstr "Fájl mozgatás fel"
+
+msgid "Move file down"
+msgstr "Fájl mozgatás le"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Remove all"
+msgstr "Mind eltávolít"
+
 msgid "Edit list entries"
 msgstr "Bejegyzések szerkesztése"
 
@@ -101,9 +119,6 @@ msgstr "Elem eltávolítása"
 
 msgid "Edit item"
 msgstr "Lista szerkesztése"
-
-msgid "Edit"
-msgstr "Szerkesztés"
 
 msgid "Description:"
 msgstr "Leírás:"
@@ -125,6 +140,21 @@ msgstr "Hozzáad a listához"
 
 msgid "Replace in list"
 msgstr "Lecserél a listában"
+
+msgid "List of files:"
+msgstr "Fájlok listája:"
+
+msgid "Common path:"
+msgstr "Közös útvonal:"
+
+msgid "Save list as new file"
+msgstr "A lista mentése új fájlként"
+
+msgid "Remove file"
+msgstr "Fájl eltávolítás"
+
+msgid "Add files"
+msgstr "Fájlok hozzáadása"
 
 msgid "Text filter dialog"
 msgstr "Szöveg szűrése"
@@ -297,6 +327,18 @@ msgstr "Beillesztés a vágólapról"
 msgid "Skip"
 msgstr "Ugrás"
 
+msgid "Select files"
+msgstr "Fájlok kijelölése"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Size"
+msgstr "Méret"
+
 msgid "Add item"
 msgstr "Hozzáad elemet"
 
@@ -320,23 +362,17 @@ msgstr "Alapért"
 msgid "Remove all items"
 msgstr "Az összes elem eltávolítása"
 
-msgid "Remove all"
-msgstr "Mind eltávolít"
-
-msgid "Move item"
-msgstr "Mozgatás"
-
 msgid "Prompt"
 msgstr "Gyors"
 
 msgid "Select items"
 msgstr "Kijelöl tételt"
 
-msgid "Select none"
-msgstr "Nincs kijelölés"
-
 msgid "Select all"
 msgstr "Mind kijelöl"
+
+msgid "Select none"
+msgstr "Nincs kijelölés"
 
 msgid "Select directory"
 msgstr "Kijelöl mappát"
@@ -379,6 +415,21 @@ msgstr "Mappa törlése"
 
 msgid "Update"
 msgstr "Frissítés"
+
+msgid "My Documents"
+msgstr "Dokumentum"
+
+msgid "Go to last folder displayed"
+msgstr "Mutasd az utolsó mappát"
+
+msgid "Filename:"
+msgstr "Fájlnév:"
+
+msgid "File type:"
+msgstr "Fájl tipus:"
+
+msgid "All files (*.*)|*.*"
+msgstr "Minden fájl (*.*)|*.*"
 
 msgid "Show text"
 msgstr "Szöveg mutatása"
@@ -425,6 +476,12 @@ msgstr "&Igen"
 msgid "No"
 msgstr "Nem"
 
+msgid "&Erase"
+msgstr "&Kitöröl"
+
+msgid "&Copy"
+msgstr "&Másol"
+
 msgid "Status"
 msgstr "Státusz"
 
@@ -448,6 +505,12 @@ msgstr "Alkalmazás (%s)"
 
 msgid "Remove application: \"%s\"?"
 msgstr "Alkalmazás eltávolítása: \"%s\"?"
+
+msgid "Add %s"
+msgstr "Hozzáad %s"
+
+msgid "Replace %s"
+msgstr "Csere %s"
 
 msgid "Item \"%s\" already exists!"
 msgstr "Az elem \"%s\" már létezik!"
@@ -576,6 +639,9 @@ msgstr ""
 msgid " free of "
 msgstr " szabadon "
 
+msgid "Directory is not empty, delete anyway?"
+msgstr "Mappa nem üres, törli akkor is?"
+
 msgid " Line: %u of %u"
 msgstr " Sor: %u közül %u"
 
@@ -594,7 +660,6 @@ msgstr "Fájl: "
 msgid "Print selected lines?"
 msgstr "Kijelölt sor nyomatatása?"
 
-#: ShowMemo.pas:592
 msgid "Save text file as zip archive"
 msgstr "Szöveges fájl mentése zip archívumként"
 
@@ -617,6 +682,13 @@ msgstr ""
 
 msgid "No further errors!"
 msgstr "Nincs további hiba!"
+
+msgid "Page: "
+msgstr "Oldal: "
+
+#: ShowText.pas:409 ShowText.pas:473
+msgid "File: \"%s\" not found!"
+msgstr "Fájl: \"%s\" nem található!"
 
 msgid "Invalid input"
 msgstr "Érvénytelen bevitel"

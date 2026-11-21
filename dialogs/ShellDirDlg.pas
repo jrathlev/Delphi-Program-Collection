@@ -237,7 +237,7 @@ const
   iniLWidth = 'DirWidth';
   iniRWidth= 'FileWidth';
 
-(* load posiition and history list *)
+(* load position and history list *)
 procedure TShellDirDialog.LoadFromIni(const IniName, Section : string);
 var
   i       : integer;
@@ -277,7 +277,7 @@ begin
     with TMemIniFile.Create(FIniName) do begin
       try
         EraseSection(FIniSection);
-        with DirList do for i:=0 to Count-1 do
+        with DirList do for i:=0 to Count-1 do if i<FMaxLen then
           WriteString(FIniSection,iniHistory+IntToStr(i),Strings[i]);
         WriteInteger(FIniSection,iniTop,Top);
         WriteInteger(FIniSection,iniLeft,Left);
