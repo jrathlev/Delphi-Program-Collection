@@ -49,14 +49,14 @@ uses
   ;
 
 Type
-  TPngExportSize = (es16, es32, es48, es64, es96, es128, es192, es256, esCustom);
+  TPngExportSize = (es16, es18, es32, es48, es64, es96, es128, es192, es256, esCustom);
   TPngExportSizes = Set of TPngExportSize;
 
   TExportToPngEvent = procedure (const ASizes: TPngExportSizes; const SVGText: string;
     const AFolder, AFormat: string; ACustomSize: Integer) of Object;
 
 const
-  AllPngExportSizes = [es16, es32, es48, es64, es96, es128, es192, es256, esCustom];
+  AllPngExportSizes = [es16, es18, es32, es48, es64, es96, es128, es192, es256, esCustom];
 
 function UpdateSVGIconListView(const AListView: TListView;
   const ACategory: string = '';
@@ -206,7 +206,8 @@ begin
     FSVG.PaintTo(LBitmap.Canvas.Handle, TRectF.Create(0, 0, AWidth, h),KeepAspectRatio);
 
     LImagePng := PNG4TransparentBitMap(LBitmap);
-    LFileName := ChangeFileExt(AFileName,'.png');         // JR
+    if ExtractFileExt(AFileName)='' then LFileName := ChangeFileExt(AFileName,'.png')         // JR
+    else LFileName := AFileName;
     LImagePng.SaveToFile(LFileName);
   finally
     LBitmap.Free;
@@ -247,8 +248,7 @@ begin
     {$ENDIF}
     else
       Exit;
-    Result := LIconItems.Count;
-    for I := 0 to Result -1 do
+    for I := 0 to LIconItems.Count -1 do
     begin
       LItem := LIconItems[I];
       if (ACategory = '') or
@@ -257,6 +257,8 @@ begin
         LListItem := AListView.Items.Add;
         LListItem.Caption := GetItemCaption;
         LListItem.ImageIndex := I;
+        //The number of items added (with a category filter, not all icons)
+        Inc(Result);
       end;
     end;
   finally
@@ -275,16 +277,23 @@ var
   LListItem: TListItem;
   LImageList: TCustomImageList;
 begin
+  Result := 0;
   LImageList := AListView.LargeImages as TCustomImageList;
+  if LImageList = nil then
+    Exit;
   AListView.Items.BeginUpdate;
   try
-    Result := LImageList.Count;
-    for I := 0 to Result -1 do
+    //Walk the rows of the list view: with a category filter they are fewer
+    //than the icons, and row I shows the icon of its own ImageIndex
+    for I := 0 to AListView.Items.Count -1 do
     begin
+      LListItem := AListView.Items[I];
+      if (LListItem.ImageIndex < 0) or (LListItem.ImageIndex >= LImageList.Count) then
+        Continue;
+      Inc(Result);
       if (LImageList is TSVGIconImageListBase) then
       begin
-        LItem := TSVGIconImageListBase(LImageList).SVGIconItems[I];
-        LListItem := AListView.Items[I];
+        LItem := TSVGIconImageListBase(LImageList).SVGIconItems[LListItem.ImageIndex];
         if AShowCaption then
         begin
           LListItem.Caption := Format('%d.%s',
@@ -296,8 +305,7 @@ begin
       {$IFDEF D10_3}
       if (LImageList is TVirtualImageList) then
       begin
-        LVirtualItem := TVirtualImageList(LImageList).Images.Items[I];
-        LListItem := AListView.Items[I];
+        LVirtualItem := TVirtualImageList(LImageList).Images.Items[LListItem.ImageIndex];
         if AShowCaption then
         begin
           LListItem.Caption := Format('%d.%s',

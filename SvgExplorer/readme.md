@@ -1,4 +1,4 @@
-## SVG Explorer 2.2
+## SVG Explorer 2.3
 
 ### Utility to explore SVG Icons on disk
 
@@ -15,14 +15,19 @@ The program is based on the SVG Icon Explorer by
 - **Extended context menu** to copy and paste of SVG image files
 - **Localization** using [GnuGettext for Delphi](https://github.com/jrathlev/GnuGetText-for-Delphi)
 
+The program supports three different SVG graphics engines:
+- **Native Image32**
+- **SVG Magic** 
+- **Direct2D**
+
 The **installation** provides an option to add entries in the **context menus** of directories and SVG files
 
 **Languages:** German, English, French, Italian and Spanish
 
 **Acknowledgements:**  This program uses routines from the following sources
-- **SVGIconImageList** package by [Ethea](https://ethea.it/docs/svgiconimagelist)
+- **SVGIconImageList** package by [Ethea](https://ethea.it/componenti/svgiconimagelist/)
 - **Image32** library by [Angus Johnson](https://angusj.com/image32/Docs/_Body.htm)
-
+- **SVG Magic** library by [Ethea](https://github.com/EtheaDev/SVGIconImageList)
 
 [Application download ](https://www.rathlev-home.de/index-e.html?tools/convert-e.html)
 

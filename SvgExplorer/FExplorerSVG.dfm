@@ -51,7 +51,7 @@ object fmExplorerSVG: TfmExplorerSVG
     TabOrder = 0
     object DirPanel: TPanel
       Left = 1
-      Top = 449
+      Top = 424
       Width = 214
       Height = 31
       Align = alBottom
@@ -116,7 +116,7 @@ object fmExplorerSVG: TfmExplorerSVG
       Left = 1
       Top = 1
       Width = 214
-      Height = 448
+      Height = 423
       ObjectTypes = [otFolders]
       Root = 'rfDesktop'
       UseShellImages = True
@@ -133,21 +133,25 @@ object fmExplorerSVG: TfmExplorerSVG
     end
     object paFactory: TPanel
       Left = 1
-      Top = 480
+      Top = 455
       Width = 214
-      Height = 67
+      Height = 92
       Align = alBottom
       BevelOuter = bvNone
       TabOrder = 4
+      DesignSize = (
+        214
+        92)
       object grpFactory: TRadioGroup
         Left = 5
         Top = 3
         Width = 201
-        Height = 60
+        Height = 83
         Margins.Left = 10
         Margins.Top = 5
         Margins.Right = 10
         Margins.Bottom = 5
+        Anchors = [akLeft, akTop, akRight, akBottom]
         Caption = 'SVG Factory'
         TabOrder = 0
         OnClick = grpFactoryClick

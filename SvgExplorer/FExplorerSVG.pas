@@ -98,12 +98,12 @@ resourcestring
   rsPrgNote = 'Based on SVG Icon Explorer (%s)';
 
 type
-  TSVGFactory = (svgImage32, svgDirect2D);
+  TSVGFactory = (svgImage32, svgMagic, svgDirect2D);
   //TSVGFactory = (svgImage32, svgSkia);
 const
   ASVGFactoryNames: Array[TSVGFactory] of string =
     //('Native Image32', 'Skia4Delphi');
-    ('Native Image32', 'Direct2D');
+    ('Native Image32', 'SVG Magic', 'Direct2D');
 
 type
   TfmExplorerSVG = class(TForm)
@@ -299,7 +299,7 @@ uses
   Vcl.Imaging.PngImage,
   GnuGetText, WinApiUtils, ListUtils, PathUtils, StringUtils, NumberUtils, MsgDialogs,
   ImgSizeDlg, WinShell, WinExecute, ClipboardUtils, FileUtils, SelectDlg, WinUtils,
-  GraphUtils, Image32SVGFactory, D2DSVGFactory,
+  GraphUtils, Image32SVGFactory, D2DSVGFactory, SVGMagicFactory,
 //  SkiaSVGFactory,
   SVGIconUtils, UITypes, ShellDirDlg;
 
@@ -322,6 +322,7 @@ const
   iniDWdt = 'DirWidth';
   iniPrev = 'PreviewWidth';
   iniSource = 'SourceText';
+  iniFact = 'Factory';
   iniLast = 'LastDir';
   iniExp  = 'LastExpDir';
   iniSfx  = 'Suffix';
@@ -351,6 +352,7 @@ var
   LFactory: TSVGFactory;
   IniFile : TMemIniFile;
   LastDir,LastExp,LastOpt,LastIcon : string;
+  lfact,
   i,w,h,sz : integer;
   b        : boolean;
 
@@ -430,6 +432,7 @@ begin
     LastIcon:=ReadString(CfgSekt,iniIcon,'icons');
     sz:=ReadInteger(CfgSekt,iniSizes,62);
     ShowTextCheckBox.Checked:=ReadBool(CfgSekt,iniSource,true);
+    lfact:=ReadInteger(CfgSekt,iniFact,0);
     end;
   LoadHistory(IniFile,DirSekt,cbSelectedDir);
   LoadHistory(IniFile,PngSekt,cbPngDir);
@@ -451,12 +454,17 @@ begin
 //  if h<=w then
 //  else paPreview.Width:=h; //ClientHeight-h;
   if WinSvgSupported then begin
-    for LFactory := Low(TSVGFactory) to high(TSVGFactory) do
-      grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
+//    for LFactory := Low(TSVGFactory) to high(TSVGFactory) do
+      for LFactory:=svgImage32 to svgDirect2D do
+        grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
     end
-  else grpFactory.Items.Add(ASVGFactoryNames[svgImage32]);
-  grpFactory.ItemIndex := integer(Low(TSVGFactory));
-  SetFactory(Low(TSVGFactory));
+  else begin
+    for LFactory:=svgImage32 to svgMagic do
+      grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
+    end;
+  if lfact>=grpFactory.Items.Count then lfact:=0;
+  grpFactory.ItemIndex:=lfact;
+  SetFactory(TSVGFactory(grpFactory.ItemIndex));
   LastDir:=GetExistingParentPath(LastDir,GetPersonalFolder);
   AddToHistory(cbSelectedDir,LastDir);
   AddToHistory(cbPngDir,LastExp);
@@ -536,6 +544,7 @@ begin
       end;
     WriteInteger(CfgSekt,iniSizes,sz);
     WriteBool(CfgSekt,iniSource,ShowTextCheckBox.Checked);
+    WriteInteger(CfgSekt,iniFact,grpFactory.ItemIndex);
     end;
   SaveHistory(IniFile,DirSekt,cbSelectedDir);
   SaveHistory(IniFile,PngSekt,cbPngDir);
@@ -761,6 +770,8 @@ begin
   case AFactory of
     svgDirect2D:
       SetGlobalSvgFactory(GetD2DSVGFactory);
+    svgMagic:
+      SetGlobalSvgFactory(GetSVGMagicFactory);
     svgImage32:
       SetGlobalSvgFactory(GetImage32SVGFactory);
 //    svgSkia:
@@ -1010,7 +1021,7 @@ var
   i,w,h,n : integer;
 begin
   se:=cbPngDir.Text;
-  AddToHistory(cbSuffix);
+  if length(cbSuffix.Text)>0 then AddToHistory(cbSuffix);
   with ImageView do if SelCount=1 then begin
     si:=SVGIconImageList.SVGIconItems[Selected.ImageIndex];
     w:=round(si.SVG.Width); h:=round(si.SVG.Height);
@@ -1138,7 +1149,7 @@ begin
           end
         end;
       if k>0 then begin
-        SetLength(SizeList,k);
+        SetLength(SizeList,k); ok:=false;
         for i:=0 to Items.Count-1 do if Items[i].Selected then begin
           si:=SVGIconImageList.SVGIconItems[Items[i].ImageIndex];
           for k:=0 to High(SizeList) do begin
@@ -1157,9 +1168,9 @@ begin
       SizeList:=nil;
       end;
     if n>0 then MessageDlg(Format(rsIconCreated,[n]),mtInformation,[mbOk],0,mbNo);
+    PngList.Free;
     end
   else MessageDlg(Format(rsDirErr,[se]),mtError,[mbOk],0,mbNo);
-  PngList.Free;
   end;
 
 procedure TfmExplorerSVG.OptimizeActionExecute(Sender: TObject);
