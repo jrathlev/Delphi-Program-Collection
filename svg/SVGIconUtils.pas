@@ -139,8 +139,7 @@ begin
   end;
 end;
 
-procedure SVGCopyToClipboardAsPng(const AWidth, AHeight: Integer;
-  FSVG: ISVG);
+procedure SVGCopyToClipboardAsPng(const AWidth, AHeight: Integer; FSVG: ISVG);
 var
   LImagePng: TPngImage;
   LBitmap: TBitmap;

@@ -104,6 +104,8 @@ begin
   FImage32.Resampler := rBicubicResampler;
   FFixedColor := TColors.SysDefault; // clDefault
   FOpacity := 1.0;
+  FGrayScale := False;
+  FInvert:=false;
 end;
 
 destructor TImage32SVG.Destroy;
@@ -217,7 +219,7 @@ begin
   LoadFromSource;
 end;
 
-procedure TImage32SVG.PaintTo(DC: HDC; R: TRectF; KeepAspectRatio: Boolean);
+procedure TImage32SVG.PaintTo(DC: HDC; R: TRectF; KeepAspectRatio : Boolean);
 var
   dx,dy: double;
   LFixedColor: TColor32;

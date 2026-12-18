@@ -78,8 +78,8 @@ type
     procedure SetOpacity(const Opacity: Single);
     function GetGrayScale: Boolean;
     procedure SetGrayScale(const IsGrayScale: Boolean);
-    function GetInvert: Boolean;
-    procedure SetInvert(const IsInverted : Boolean);
+    function GetInvert: Boolean;                                  // JR
+    procedure SetInvert(const IsInverted : Boolean);              // JR
     function GetFixedColor: TColor;
     procedure SetFixedColor(const Color: TColor);
     function GetApplyFixedColorToRootOnly: Boolean;
@@ -182,6 +182,9 @@ type
     ///   Default is False.
     /// </value>
     property GrayScale: Boolean read GetGrayScale write SetGrayScale;
+
+    // JR
+    property Invert: Boolean read GetInvert write SetInvert;
 
     /// <summary>
     ///   Applies a fixed color to the SVG, replacing all colors in the image.

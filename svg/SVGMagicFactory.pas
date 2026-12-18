@@ -103,6 +103,7 @@ begin
   FFixedColor := TColors.SysDefault; // clDefault
   FOpacity := 1.0;
   FGrayScale := False;
+  FInvert:=false;
   FApplyFixedColorToRootOnly := False;
 end;
 
@@ -395,7 +396,7 @@ var
   TempSVG: TWSVG;
   NeedTempSVG: Boolean;
 const
-  AntiAlias = true;
+  AntiAliasing = true;
 begin
   // An empty document paints nothing (as the other engines do)
   if IsEmpty then
@@ -435,13 +436,31 @@ begin
     // Render SVG to bitmap using the rasterizer
     // Use TempSVG if we applied fixed color, otherwise use fSVG
     if NeedTempSVG and Assigned(TempSVG) then
-      fRasterizer.Draw(TempSVG, DestRect, KeepAspectRatio, AntiAlias, Animation, Bitmap.Canvas)
+      fRasterizer.Draw(TempSVG, DestRect, KeepAspectRatio, AntiAliasing, Animation, Bitmap.Canvas)
     else
-      fRasterizer.Draw(fSVG, DestRect, KeepAspectRatio, AntiAlias, Animation, Bitmap.Canvas);
+      fRasterizer.Draw(fSVG, DestRect, KeepAspectRatio, AntiAliasing, Animation, Bitmap.Canvas);
 
     // GDI+ leaves premultiplied pixels in the bitmap (RGB already multiplied
     // by alpha), which is what AlphaBlend with AC_SRC_ALPHA expects: grayscale
     // and opacity below keep them premultiplied
+
+    if FInvert then begin
+      for Y := 0 to Bitmap.Height - 1 do begin
+        Row := Bitmap.ScanLine[Y];
+        for X := 0 to Bitmap.Width - 1 do begin
+          // Only process non-transparent pixels
+          if Row^.rgbReserved > 0 then begin
+            // Convert to grayscale using standard formula
+            with Row^ do begin
+              rgbRed := rgbRed xor $FF;
+              rgbGreen := rgbGreen xor $FF;
+              rgbBlue := rgbBlue xor $FF;
+            end;
+          end;
+          Inc(Row);
+        end;
+      end;
+    end;
 
     // Apply grayscale if needed (similar to Image32.Grayscale)
     if FGrayScale then
