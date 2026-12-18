@@ -98,12 +98,11 @@ resourcestring
   rsPrgNote = 'Based on SVG Icon Explorer (%s)';
 
 type
-  TSVGFactory = (svgImage32, svgMagic, svgDirect2D);
+  TSVGFactory = (svgImage32, svgGraphics32, svgMagic);
   //TSVGFactory = (svgImage32, svgSkia);
 const
   ASVGFactoryNames: Array[TSVGFactory] of string =
-    //('Native Image32', 'Skia4Delphi');
-    ('Native Image32', 'SVG Magic', 'Direct2D');
+    ('Delphi Image32', 'Delphi Graphics32', 'SVG Magic');
 
 type
   TfmExplorerSVG = class(TForm)
@@ -299,7 +298,7 @@ uses
   Vcl.Imaging.PngImage,
   GnuGetText, WinApiUtils, ListUtils, PathUtils, StringUtils, NumberUtils, MsgDialogs,
   ImgSizeDlg, WinShell, WinExecute, ClipboardUtils, FileUtils, SelectDlg, WinUtils,
-  GraphUtils, Image32SVGFactory, D2DSVGFactory, SVGMagicFactory,
+  GraphUtils, Image32SVGFactory, Graphics32SVGFactory, SVGMagicFactory,
 //  SkiaSVGFactory,
   SVGIconUtils, UITypes, ShellDirDlg;
 
@@ -424,7 +423,6 @@ begin
       cbAspectRatio.Checked:=true;
       end;
     cbAspectRatio.Enabled:=rbUserSize.Checked;
-    WriteBool(ExpSekt,iniRatio,b);
     LastOpt:=ReadString(CfgSekt,iniOpt,DirOpt);
     OptProg:=AddPath(ExtractFilePath(Application.ExeName),SvgClean);
     OptProg:=ReadString(CfgSekt,iniOptPrg,OptProg);
@@ -453,15 +451,8 @@ begin
 //  h:=ClientHeight-gbProperties.Height-pcTools.Height-pcTools.Height-paTools.Height-MulDiv(btnOpen.Height,15,10);
 //  if h<=w then
 //  else paPreview.Width:=h; //ClientHeight-h;
-  if WinSvgSupported then begin
-//    for LFactory := Low(TSVGFactory) to high(TSVGFactory) do
-      for LFactory:=svgImage32 to svgDirect2D do
-        grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
-    end
-  else begin
-    for LFactory:=svgImage32 to svgMagic do
-      grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
-    end;
+  for LFactory:=svgImage32 to svgMagic do
+    grpFactory.Items.Add(ASVGFactoryNames[LFactory]);
   if lfact>=grpFactory.Items.Count then lfact:=0;
   grpFactory.ItemIndex:=lfact;
   SetFactory(TSVGFactory(grpFactory.ItemIndex));
@@ -768,8 +759,8 @@ end;
 procedure TfmExplorerSVG.SetFactory(AFactory: TSVGFactory);
 begin
   case AFactory of
-    svgDirect2D:
-      SetGlobalSvgFactory(GetD2DSVGFactory);
+    svgGraphics32:
+      SetGlobalSvgFactory(GetGraphics32SVGFactory);
     svgMagic:
       SetGlobalSvgFactory(GetSVGMagicFactory);
     svgImage32:
@@ -841,7 +832,7 @@ begin
 //      Width:=SVGIconImage.Width; Height:=SVGIconImage.Height;
 //      Invert:=true;
       PaintTo(SVGIconImage.Canvas.Handle,
-        TRectF.Create(0, 0, SVGIconImage.Width, SVGIconImage.Height), true);
+        TRectF.Create(0, 0, SVGIconImage.Width, SVGIconImage.Height),true);
       end;
     end
   else begin
@@ -1019,6 +1010,7 @@ var
   si : TSVGIconItem;
   se : string;
   i,w,h,n : integer;
+  al : boolean;
 begin
   se:=cbPngDir.Text;
   if length(cbSuffix.Text)>0 then AddToHistory(cbSuffix);
@@ -1122,7 +1114,7 @@ var
       LBitmap.Canvas.Brush.Color := clNone;
       LBitmap.Canvas.FillRect(Rect(0, 0, ASize, ASize));
 
-      FSVG.PaintTo(LBitmap.Canvas.Handle, TRectF.Create(0, 0, ASize, ASize));
+      FSVG.PaintTo(LBitmap.Canvas.Handle, TRectF.Create(0, 0, ASize, ASize), true);
 
       LImagePng := PNG4TransparentBitMap(LBitmap);
       LImagePng.SaveToStream(sPng);
@@ -1219,15 +1211,6 @@ begin
 procedure TfmExplorerSVG.RefreshActionExecute(Sender: TObject);
 var
   sn : string;
-
-  // Listview-Index from Caption
-  function GetListViewIndex (lv : TListView; const ACaption : string): integer;
-  begin
-    with lv.Items do for Result:=0 to Count-1 do
-      if AnsiSameText(Item[Result].Caption,ACaption) then Exit;
-    Result:=-1;
-    end;
-
 begin
   with ImageView do begin
     if assigned(Selected) then sn:=ImageView.Selected.Caption

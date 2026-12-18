@@ -873,7 +873,7 @@ object fmExplorerSVG: TfmExplorerSVG
         object cbAspectRatio: TCheckBox
           Left = 15
           Top = 101
-          Width = 196
+          Width = 216
           Height = 17
           Caption = 'Keep aspect ratio'
           TabOrder = 4
@@ -922,6 +922,10 @@ object fmExplorerSVG: TfmExplorerSVG
       object tsIcon: TTabSheet
         Caption = 'Create icon'
         ImageIndex = 2
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         DesignSize = (
           248
           174)
@@ -1103,6 +1107,10 @@ object fmExplorerSVG: TfmExplorerSVG
       end
       object tsOptimize: TTabSheet
         Caption = 'Optimize'
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         DesignSize = (
           248
           174)
@@ -1245,8 +1253,8 @@ object fmExplorerSVG: TfmExplorerSVG
   object SVGIconImageList: TSVGIconImageList
     Size = 48
     SVGIconItems = <>
-    Left = 664
-    Top = 232
+    Left = 614
+    Top = 167
   end
   object pmImages: TPopupMenu
     OnPopup = pmImagesPopup
@@ -1296,7 +1304,7 @@ object fmExplorerSVG: TfmExplorerSVG
   end
   object ActionList: TActionList
     Left = 480
-    Top = 240
+    Top = 180
     object DeleteAction: TAction
       Caption = 'Delete...'
       ShortCut = 16452

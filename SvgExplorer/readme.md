@@ -15,10 +15,10 @@ The program is based on the SVG Icon Explorer by
 - **Extended context menu** to copy and paste of SVG image files
 - **Localization** using [GnuGettext for Delphi](https://github.com/jrathlev/GnuGetText-for-Delphi)
 
-The program supports three different SVG graphics engines:
-- **Native Image32**
+The program supports three different selectable SVG graphics engines:
+- **Delphi Image32**
+- **Delphi Graphics32**
 - **SVG Magic** 
-- **Direct2D**
 
 The **installation** provides an option to add entries in the **context menus** of directories and SVG files
 
@@ -26,6 +26,7 @@ The **installation** provides an option to add entries in the **context menus** 
 
 **Acknowledgements:**  This program uses routines from the following sources
 - **SVGIconImageList** package by [Ethea](https://ethea.it/componenti/svgiconimagelist/)
+- **Graphics32** package  - [Homepage](https://graphics32.github.io)
 - **Image32** library by [Angus Johnson](https://angusj.com/image32/Docs/_Body.htm)
 - **SVG Magic** library by [Ethea](https://github.com/EtheaDev/SVGIconImageList)
 
